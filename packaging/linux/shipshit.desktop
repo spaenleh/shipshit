@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Shipshit
+GenericName=Merge request map
+Comment=The dependency map of a GitLab group's open merge requests
+Exec=shipshit
+Icon=shipshit
+Terminal=false
+Categories=Development;
+Keywords=gitlab;merge request;review;dependencies;
+StartupNotify=false
+StartupWMClass=shipshit
