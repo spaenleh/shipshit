@@ -1,0 +1,12 @@
+{
+ "approved_by": [
+  {
+   "user": {
+    "id": 2,
+    "username": "rae",
+    "name": "Rae Reviewer",
+    "state": "active"
+   }
+  }
+ ]
+}

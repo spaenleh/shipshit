@@ -1,0 +1,78 @@
+[
+ {
+  "id": 1034,
+  "iid": 34,
+  "project_id": 7,
+  "title": "Bond issue administration [CU-9zq4dnfzmti]",
+  "description": "",
+  "state": "opened",
+  "draft": false,
+  "created_at": "2026-12-01T09:00:00.000Z",
+  "updated_at": "2026-12-14T09:00:00.000Z",
+  "source_branch": "feature/CU-9zq4dnfzmti-bond-issue-administration",
+  "target_branch": "develop",
+  "web_url": "https://gitlab.example.test/team/invest/shop-backend/-/merge_requests/34",
+  "author": {
+   "id": 1,
+   "username": "ann",
+   "name": "Ann Author",
+   "state": "active"
+  },
+  "assignees": [],
+  "reviewers": [
+   {
+    "id": 2,
+    "username": "rae",
+    "name": "Rae Reviewer",
+    "state": "active"
+   }
+  ],
+  "user_notes_count": 3
+ },
+ {
+  "id": 1037,
+  "iid": 37,
+  "project_id": 7,
+  "title": "Draft: Bond ledger [CU-2bnx4u7x7xr]",
+  "description": "Stacked on !34.",
+  "state": "opened",
+  "draft": true,
+  "created_at": "2026-12-01T09:00:00.000Z",
+  "updated_at": "2026-12-14T09:00:00.000Z",
+  "source_branch": "feature/CU-2bnx4u7x7xr-bond-ledger",
+  "target_branch": "develop",
+  "web_url": "https://gitlab.example.test/team/invest/shop-backend/-/merge_requests/37",
+  "author": {
+   "id": 3,
+   "username": "bob",
+   "name": "Bob Builder",
+   "state": "active"
+  },
+  "assignees": [],
+  "reviewers": [],
+  "user_notes_count": 0
+ },
+ {
+  "id": 1005,
+  "iid": 5,
+  "project_id": 8,
+  "title": "Bond screen [CU-9zq4dnfzmti]",
+  "description": "Needs backend !34 to be merged first.",
+  "state": "opened",
+  "draft": false,
+  "created_at": "2026-12-01T09:00:00.000Z",
+  "updated_at": "2026-12-14T09:00:00.000Z",
+  "source_branch": "feature/CU-9zq4dnfzmti-bond-screen",
+  "target_branch": "develop",
+  "web_url": "https://gitlab.example.test/team/invest/shop-frontend/-/merge_requests/5",
+  "author": {
+   "id": 1,
+   "username": "ann",
+   "name": "Ann Author",
+   "state": "active"
+  },
+  "assignees": [],
+  "reviewers": [],
+  "user_notes_count": 0
+ }
+]

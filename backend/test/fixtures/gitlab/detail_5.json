@@ -1,0 +1,9 @@
+{
+ "iid": 5,
+ "has_conflicts": false,
+ "detailed_merge_status": "not_open",
+ "head_pipeline": {
+  "status": "running"
+ },
+ "blocking_discussions_resolved": true
+}

@@ -112,11 +112,13 @@ defmodule Shipshit.Forge.GitLab do
   defp get_all(ctx, path, page, acc) do
     separator = if String.contains?(path, "?"), do: "&", else: "?"
 
-    with {:ok, rows} when is_list(rows) <-
-           get_json(ctx, "#{path}#{separator}per_page=#{@page}&page=#{page}") do
-      acc = acc ++ rows
-      if length(rows) < @page, do: {:ok, acc}, else: get_all(ctx, path, page + 1, acc)
-    else
+    case get_json(ctx, "#{path}#{separator}per_page=#{@page}&page=#{page}") do
+      {:ok, rows} when is_list(rows) and length(rows) < @page ->
+        {:ok, acc ++ rows}
+
+      {:ok, rows} when is_list(rows) ->
+        get_all(ctx, path, page + 1, acc ++ rows)
+
       {:ok, other} ->
         {:error, {:unexpected, ctx.host.host, "expected a list, got #{inspect(other, limit: 3)}"}}
 

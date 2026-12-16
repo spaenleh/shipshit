@@ -61,18 +61,12 @@ defmodule Shipshit.Mapping do
   # What each person can do now, the people with most to do first, the Merge Requests that free
   # the most others first.
   defp moves(mrs) do
-    by_person =
-      Enum.reduce(mrs, {[], %{}}, fn mr, acc ->
-        Enum.reduce(mr.ball, acc, fn username, {order, map} ->
-          order = if Map.has_key?(map, username), do: order, else: [username | order]
-          {order, Map.update(map, username, [mr], &(&1 ++ [mr]))}
-        end)
-      end)
+    moves = for mr <- mrs, username <- mr.ball, do: {username, mr}
+    map = Enum.group_by(moves, &elem(&1, 0), &elem(&1, 1))
 
-    {order, map} = by_person
-
-    order
-    |> Enum.reverse()
+    moves
+    |> Enum.map(&elem(&1, 0))
+    |> Enum.uniq()
     |> Enum.map(fn username ->
       list =
         Enum.sort_by(map[username], &{-length(&1.unblocks), Layout.repo_rank(&1.repo), &1.iid})

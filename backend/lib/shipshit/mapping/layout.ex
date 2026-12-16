@@ -9,6 +9,8 @@ defmodule Shipshit.Mapping.Layout do
   the LiveView draws as absolutely positioned cards and SVG paths.
   """
 
+  alias Shipshit.Derivation.Graph
+
   # Card size, the gaps between cards, and the margins and heads of the canvas.
   @card_w 214
   @card_h 92
@@ -214,21 +216,7 @@ defmodule Shipshit.Mapping.Layout do
   # Trees tied together by other arrows go next to each other: each root is scored by the
   # average row of what ties it, and the roots are sorted by score.
   defp reorder(roots, {rows, _count}, ctx) do
-    pulls = Map.new(roots, &{&1, []})
-
-    pulls =
-      Enum.reduce(ctx.members, pulls, fn n, acc ->
-        root = ctx.root_of.(n.id)
-        edges = Map.get(ctx.graph.pred, n.id, []) ++ Map.get(ctx.graph.succ, n.id, [])
-
-        Enum.reduce(edges, acc, fn edge, acc ->
-          other = if edge.from == n.id, do: edge.to, else: edge.from
-
-          if MapSet.member?(ctx.ids, other) and ctx.root_of.(other) != root,
-            do: Map.update!(acc, root, &(&1 ++ [rows[other]])),
-            else: acc
-        end)
-      end)
+    pulls = Enum.reduce(ctx.members, Map.new(roots, &{&1, []}), &pull(&1, &2, rows, ctx))
 
     Enum.sort_by(roots, fn root ->
       case pulls[root] do
@@ -236,6 +224,16 @@ defmodule Shipshit.Mapping.Layout do
         pull -> Enum.sum(pull) / length(pull)
       end
     end)
+  end
+
+  # What ties the tree of `n` to the other trees of the band: the rows of the other ends of its arrows.
+  defp pull(n, pulls, rows, ctx) do
+    root = ctx.root_of.(n.id)
+
+    (Map.get(ctx.graph.pred, n.id, []) ++ Map.get(ctx.graph.succ, n.id, []))
+    |> Enum.map(&if(&1.from == n.id, do: &1.to, else: &1.from))
+    |> Enum.filter(&(MapSet.member?(ctx.ids, &1) and ctx.root_of.(&1) != root))
+    |> Enum.reduce(pulls, fn other, acc -> Map.update!(acc, root, &(&1 ++ [rows[other]])) end)
   end
 
   # ---- arrows
@@ -280,7 +278,7 @@ defmodule Shipshit.Mapping.Layout do
 
   defp ancestors(id, pred) do
     graph = Map.new(pred, fn {to, edges} -> {to, Enum.map(edges, & &1.from)} end)
-    Shipshit.Derivation.Graph.reachable(id, graph)
+    Graph.reachable(id, graph)
   end
 
   defp ticket_path(p, q) do

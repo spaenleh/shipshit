@@ -7,9 +7,11 @@ defmodule Shipshit.DataCase do
 
   use ExUnit.CaseTemplate
 
+  alias Shipshit.Forge.Fake
+
   setup do
     Shipshit.DataCase.empty_tables()
-    Shipshit.Forge.Fake.reset()
+    Fake.reset()
     :ok
   end
 

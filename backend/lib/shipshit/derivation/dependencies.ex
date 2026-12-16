@@ -45,8 +45,10 @@ defmodule Shipshit.Derivation.Dependencies do
     sources = MapSet.new(merge_requests, &{&1.project_id, &1.source_branch})
 
     merge_requests
-    |> Enum.reject(&(&1.target_branch == &1.default_branch))
-    |> Enum.reject(&MapSet.member?(sources, {&1.project_id, &1.target_branch}))
+    |> Enum.reject(
+      &(&1.target_branch == &1.default_branch or
+          MapSet.member?(sources, {&1.project_id, &1.target_branch}))
+    )
     |> Enum.map(
       &%{project_id: &1.project_id, default_branch: &1.default_branch, branch: &1.target_branch}
     )
@@ -212,21 +214,14 @@ defmodule Shipshit.Derivation.Dependencies do
     declarations = Descriptions.declarations(mr.description, lookup.ctx.patterns)
 
     {quotes, declared, edges} =
-      Enum.reduce(declarations, {[], MapSet.new(), edges}, fn {quote_text, references, siblings},
+      Enum.reduce(declarations, {[], MapSet.new(), edges}, fn declaration,
                                                               {quotes, declared, edges} ->
-        targets =
-          (Enum.map(references, &resolve(&1, mr, lookup)) ++
-             Enum.flat_map(siblings, &sibling_targets(&1, mr, lookup)))
-          |> Enum.reject(&(is_nil(&1) or &1 == mr.id))
+        {quote_text, targets} = declared_targets(declaration, mr, lookup)
 
         if targets == [] do
           {quotes, declared, edges}
         else
-          edges =
-            Enum.reduce(targets, edges, fn target, edges ->
-              Edges.add(edges, target, mr.id, :needs, quote_text, &(&1 in lookup.known))
-            end)
-
+          edges = Enum.reduce(targets, edges, &add_needs(&2, &1, mr, quote_text, lookup))
           {[quote_text | quotes], MapSet.union(declared, MapSet.new(targets)), edges}
         end
       end)
@@ -239,6 +234,18 @@ defmodule Shipshit.Derivation.Dependencies do
       |> Enum.uniq()
 
     {%{mr | quotes: Enum.reverse(quotes), mentions: mentions} |> Map.delete(:description), edges}
+  end
+
+  defp add_needs(edges, target, mr, quote_text, lookup),
+    do: Edges.add(edges, target, mr.id, :needs, quote_text, &(&1 in lookup.known))
+
+  # What one declaring sentence names: its quote and the Merge Requests, never the writer's own.
+  defp declared_targets({quote_text, references, siblings}, mr, lookup) do
+    targets =
+      Enum.map(references, &resolve(&1, mr, lookup)) ++
+        Enum.flat_map(siblings, &sibling_targets(&1, mr, lookup))
+
+    {quote_text, Enum.reject(targets, &(is_nil(&1) or &1 == mr.id))}
   end
 
   # The Merge Request a reference names: in the repository it names, else in the writer's own.

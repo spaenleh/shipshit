@@ -80,8 +80,8 @@ defmodule ShipshitWeb do
       # HTML escaping functionality
       import Phoenix.HTML
       # Common modules used in templates
-      alias ShipshitWeb.Layouts
       alias Phoenix.LiveView.JS
+      alias ShipshitWeb.Layouts
 
       # Routes generation with the ~p sigil
       unquote(verified_routes())

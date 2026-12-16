@@ -10,6 +10,8 @@ defmodule Shipshit.Watching.MergeRequest do
     domain: Shipshit.Watching,
     data_layer: AshSqlite.DataLayer
 
+  alias Shipshit.Watching.People
+
   @fields [
     :node_id,
     :repo,
@@ -97,9 +99,9 @@ defmodule Shipshit.Watching.MergeRequest do
     |> Map.put(:id, record.node_id)
     |> Map.delete(:node_id)
     |> Map.put(:kind, :mr)
-    |> Map.update!(:author, &Shipshit.Watching.People.atomize/1)
-    |> Map.update!(:assignees, &Enum.map(&1, fn p -> Shipshit.Watching.People.atomize(p) end))
-    |> Map.update!(:reviewers, &Enum.map(&1, fn p -> Shipshit.Watching.People.atomize(p) end))
-    |> Map.update!(:approved_by, &Enum.map(&1, fn p -> Shipshit.Watching.People.atomize(p) end))
+    |> Map.update!(:author, &People.atomize/1)
+    |> Map.update!(:assignees, &Enum.map(&1, fn p -> People.atomize(p) end))
+    |> Map.update!(:reviewers, &Enum.map(&1, fn p -> People.atomize(p) end))
+    |> Map.update!(:approved_by, &Enum.map(&1, fn p -> People.atomize(p) end))
   end
 end

@@ -6,6 +6,8 @@ defmodule ShipshitWeb.ConnCase do
 
   use ExUnit.CaseTemplate
 
+  alias Shipshit.Forge.Fake
+
   using do
     quote do
       @endpoint ShipshitWeb.Endpoint
@@ -20,7 +22,7 @@ defmodule ShipshitWeb.ConnCase do
 
   setup do
     Shipshit.DataCase.empty_tables()
-    Shipshit.Forge.Fake.reset()
+    Fake.reset()
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
 end
