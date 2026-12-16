@@ -1,0 +1,30 @@
+[package]
+name = "shipshit"
+description = "The map of a GitLab group's open merge requests: the app, and the CLI agents call"
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "shipshit"
+path = "src/lib.rs"
+
+[[bin]]
+name = "shipshit"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+dirs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -100,7 +100,7 @@ fn a_release_is_chosen_from_the_environment_and_started_with_start() {
     fs::create_dir(dir.path().join("bin")).unwrap();
     fs::write(dir.path().join("bin/shipshit"), "").unwrap();
 
-    let source = Source::choose(&[], Some(dir.path().to_owned())).unwrap();
+    let source = Source::choose(&[], Some(dir.path().to_owned()), cli()).unwrap();
 
     assert_eq!(source, Source::Release(dir.path().to_owned()));
     let command = source.command();
@@ -113,17 +113,41 @@ fn dev_mode_runs_mix_in_the_backend_directory() {
     fs::write(dir.path().join("mix.exs"), "").unwrap();
     let args = ["--dev".to_owned(), dir.path().display().to_string()];
 
-    let source = Source::choose(&args, None).unwrap();
+    let source = Source::choose(&args, None, cli()).unwrap();
 
     assert_eq!(source.command().get_program(), "mix");
-    assert_eq!(source.dir(), dir.path());
+    assert_eq!(source.path(), dir.path());
+}
+
+fn cli() -> std::path::PathBuf {
+    std::path::PathBuf::from("/nonexistent/shipshit")
 }
 
 #[test]
-fn nothing_chosen_says_how_to_choose() {
-    assert_eq!(Source::choose(&[], None), Err(SourceError::NoneChosen));
+fn a_release_without_its_script_is_refused() {
     let dir = tempfile::tempdir().unwrap();
-    assert_eq!(Source::choose(&[], Some(dir.path().to_owned())), Err(SourceError::NotARelease(dir.path().to_owned())));
+
+    assert_eq!(
+        Source::choose(&[], Some(dir.path().to_owned()), cli()),
+        Err(SourceError::NotARelease(dir.path().to_owned()))
+    );
+}
+
+#[test]
+fn without_an_override_the_cli_starts_the_backend_it_carries_headless() {
+    let dir = tempfile::tempdir().unwrap();
+    let binary = dir.path().join("shipshit");
+    fs::write(&binary, "").unwrap();
+
+    let source = Source::choose(&[], None, binary.clone()).unwrap();
+
+    assert_eq!(source, Source::Cli(binary));
+    assert_eq!(source.command().get_args().collect::<Vec<_>>(), ["app", "--headless"]);
+}
+
+#[test]
+fn a_missing_cli_says_where_it_looked() {
+    assert_eq!(Source::choose(&[], None, cli()), Err(SourceError::NoCli(cli())));
 }
 
 #[test]

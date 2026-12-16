@@ -17,16 +17,16 @@ pub enum Source {
     Release(PathBuf),
     /// The `backend/` directory of a checkout, started with `mix phx.server` in dev mode.
     Dev(PathBuf),
+    /// The `shipshit` binary, which finds the backend (in the bundle, embedded in itself, or named
+    /// in `SHIPSHIT_BACKEND`) and runs it headless. What an installed app does.
+    Cli(PathBuf),
 }
 
 /// Why no backend could be chosen.
 #[derive(Debug, Error, PartialEq, Eq)]
 pub enum SourceError {
-    #[error(
-        "no backend to start: build one with `cd backend && MIX_ENV=prod mix assets.deploy && MIX_ENV=prod mix release` \
-         and set SHIPSHIT_RELEASE to backend/_build/prod/rel/shipshit, or run with --dev <backend directory>"
-    )]
-    NoneChosen,
+    #[error("can't find the shipshit binary beside the shell, at {0} (or name one in SHIPSHIT_CLI)")]
+    NoCli(PathBuf),
     #[error("{0} is not a release: it has no {RELEASE_SCRIPT}")]
     NotARelease(PathBuf),
     #[error("{0} is not the backend directory: it has no mix.exs")]
@@ -34,13 +34,15 @@ pub enum SourceError {
 }
 
 impl Source {
-    /// Chooses from the command line (`--dev <dir>`) and `release` (the value of `SHIPSHIT_RELEASE`).
-    pub fn choose(args: &[String], release: Option<PathBuf>) -> Result<Source, SourceError> {
+    /// Chooses from the command line (`--dev <dir>`), `release` (the value of `SHIPSHIT_RELEASE`)
+    /// and `cli` (the `shipshit` binary: `SHIPSHIT_CLI`, else the one beside the shell). A
+    /// developer's override wins; otherwise the CLI starts the backend it carries.
+    pub fn choose(args: &[String], release: Option<PathBuf>, cli: PathBuf) -> Result<Source, SourceError> {
         let dev = args.iter().position(|arg| arg == "--dev").and_then(|at| args.get(at + 1));
         let source = match (dev, release) {
             (Some(dir), _) => Source::Dev(PathBuf::from(dir)),
             (None, Some(dir)) => Source::Release(dir),
-            (None, None) => return Err(SourceError::NoneChosen),
+            (None, None) => Source::Cli(cli),
         };
         source.check()?;
         Ok(source)
@@ -50,6 +52,7 @@ impl Source {
         match self {
             Source::Release(dir) if !dir.join(RELEASE_SCRIPT).is_file() => Err(SourceError::NotARelease(dir.clone())),
             Source::Dev(dir) if !dir.join("mix.exs").is_file() => Err(SourceError::NotTheBackend(dir.clone())),
+            Source::Cli(cli) if !cli.is_file() => Err(SourceError::NoCli(cli.clone())),
             _ => Ok(()),
         }
     }
@@ -67,13 +70,18 @@ impl Source {
                 command.arg("phx.server").env("MIX_ENV", "dev").current_dir(dir);
                 command
             }
+            Source::Cli(cli) => {
+                let mut command = Command::new(cli);
+                command.args(["app", "--headless"]);
+                command
+            }
         }
     }
 
-    /// The directory the backend runs from.
-    pub fn dir(&self) -> &Path {
+    /// The directory or binary the backend comes from.
+    pub fn path(&self) -> &Path {
         match self {
-            Source::Release(dir) | Source::Dev(dir) => dir,
+            Source::Release(path) | Source::Dev(path) | Source::Cli(path) => path,
         }
     }
 }

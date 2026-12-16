@@ -1,0 +1,77 @@
+//! The shell's link to the backend, over the socket the CLI uses: the `shell` op attaches it and
+//! the connection then carries one line per request of the backend (a `show` of the Window, later
+//! an install or a restart for an Update).
+
+use std::io::{self, BufRead, BufReader, Write};
+use std::os::unix::net::UnixStream;
+
+use serde_json::{Value, json};
+use shipshit::Paths;
+use shipshit::ipc::proto::VERSION as PROTOCOL;
+use thiserror::Error;
+
+/// Why the link to the backend failed.
+#[derive(Debug, Error)]
+pub enum LinkError {
+    #[error("can't reach the backend's socket")]
+    Connect(#[source] io::Error),
+    #[error("can't write to the backend")]
+    Write(#[source] io::Error),
+    #[error("can't read from the backend")]
+    Read(#[source] io::Error),
+    #[error("the backend's message makes no sense")]
+    Malformed(#[source] serde_json::Error),
+    #[error("the backend refused the shell: {0}")]
+    Refused(String),
+    #[error("the backend's reply is neither ok nor an error")]
+    NoReply,
+}
+
+/// What the backend asks of the shell.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) enum Request {
+    /// Raise the Window: shipshit was launched again while it runs. The launch's XDG activation
+    /// token lets the compositor allow it.
+    Show { activation_token: Option<String> },
+}
+
+/// The attached connection the backend's requests arrive on.
+pub(crate) struct Link {
+    lines: BufReader<UnixStream>,
+}
+
+impl Link {
+    /// Attaches to the backend serving `paths`, as the shell that launched it (`token`).
+    pub(crate) fn attach(paths: &Paths, token: &str) -> Result<Link, LinkError> {
+        let mut stream = UnixStream::connect(paths.socket()).map_err(LinkError::Connect)?;
+        let hello = json!({"v": PROTOCOL, "op": "shell", "token": token});
+        writeln!(stream, "{hello}").map_err(LinkError::Write)?;
+        let mut lines = BufReader::new(stream);
+        let mut line = String::new();
+        lines.read_line(&mut line).map_err(LinkError::Read)?;
+        let reply: Value = serde_json::from_str(&line).map_err(LinkError::Malformed)?;
+        if reply.get("ok").is_none() {
+            return Err(match reply["err"]["message"].as_str() {
+                Some(message) => LinkError::Refused(message.to_owned()),
+                None => LinkError::NoReply,
+            });
+        }
+        Ok(Link { lines })
+    }
+
+    /// The next request of the backend, waiting for it; `None` when the backend hung up.
+    pub(crate) fn next_request(&mut self) -> Result<Option<Request>, LinkError> {
+        loop {
+            let mut line = String::new();
+            if self.lines.read_line(&mut line).map_err(LinkError::Read)? == 0 {
+                return Ok(None);
+            }
+            let message: Value = serde_json::from_str(&line).map_err(LinkError::Malformed)?;
+            // A newer backend may ask for more than this shell knows; it can't be answered.
+            if message["event"].as_str() == Some("show") {
+                let activation_token = message["activation_token"].as_str().map(str::to_owned);
+                return Ok(Some(Request::Show { activation_token }));
+            }
+        }
+    }
+}

@@ -6,26 +6,25 @@
 #![warn(clippy::unwrap_used)] // Tests may unwrap; production code may not (CODING_STANDARDS.md).
 
 mod browser;
+mod link;
+mod serve;
 mod source;
 
 pub use browser::{is_backend_page, open_in_browser};
 
+pub use link::LinkError;
+pub use serve::{Desktop, serve};
 pub use source::{Source, SourceError};
 
 use std::fs::File;
 use std::io::{self, Read};
-use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
+use std::net::{Ipv4Addr, SocketAddr, TcpStream};
 use std::process::{Child, ChildStdin, Command, ExitStatus, Stdio};
 use std::time::{Duration, Instant};
 
+use shipshit::backend_start::{EXIT_ON_EOF_ENV, PORT_ENV, TOKEN_ENV, free_port};
 use thiserror::Error;
 
-/// The environment variable that carries the port the backend serves on.
-pub const PORT_ENV: &str = "SHIPSHIT_PORT";
-/// The environment variable that carries the token the Window opens its pages with.
-pub const TOKEN_ENV: &str = "SHIPSHIT_TOKEN";
-/// Tells the backend to stop when its stdin closes, which is how the shell ends it.
-pub const EXIT_ON_EOF_ENV: &str = "SHIPSHIT_EXIT_ON_STDIN_EOF";
 /// How often to look whether the backend serves, or has stopped.
 const POLL: Duration = Duration::from_millis(20);
 /// How long to wait for one connection to the backend's port while waiting for it to serve.
@@ -136,11 +135,6 @@ impl Backend {
             std::thread::sleep(POLL);
         }
     }
-}
-
-/// A port nothing listens on now, picked by the system.
-fn free_port() -> io::Result<u16> {
-    Ok(TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?.local_addr()?.port())
 }
 
 /// 32 random bytes as hex, from the system's source.
