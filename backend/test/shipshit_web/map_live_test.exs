@@ -15,6 +15,14 @@ defmodule ShipshitWeb.MapLiveTest do
     group
   end
 
+  test "serves the favicon and the logo shown in the header", %{conn: conn} do
+    assert conn |> get("/favicon.ico") |> response(200)
+    assert conn |> get("/images/logo.png") |> response(200)
+
+    {:ok, view, _html} = live(conn, ~p"/")
+    assert has_element?(view, ~s|h1 img.brand[src="/images/logo.png"][alt="Shipshit"]|)
+  end
+
   test "asks which group to watch on first run", %{conn: conn} do
     {:ok, view, html} = live(conn, ~p"/")
 

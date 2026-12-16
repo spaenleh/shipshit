@@ -132,7 +132,7 @@ defmodule ShipshitWeb.MapLive do
     <main class="page" id="page">
       <header class="page">
         <div>
-          <h1>Which group should Shipshit watch?</h1>
+          <h1><.brand /> Which group should Shipshit watch?</h1>
           <p class="sub">
             Shipshit draws the open merge requests of a GitLab group as a map of what has to merge before what.
             Give the host and the path of the group; it reads GitLab with the login of your own <code>glab</code>, or with <code>GITLAB_TOKEN</code>.
@@ -155,7 +155,9 @@ defmodule ShipshitWeb.MapLive do
     >
       <header class="page">
         <div>
-          <h1>Open merge requests in {@group.path}</h1>
+          <h1>
+            <.brand /> Open merge requests in {@group.path}
+          </h1>
           <p class="sub">{lede(@map.merge_requests)}</p>
         </div>
         <div class="stamp">

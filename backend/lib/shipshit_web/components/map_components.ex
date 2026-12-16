@@ -53,6 +53,13 @@ defmodule ShipshitWeb.MapComponents do
       (role in ["reviewer", "any"] and Enum.any?(node.reviewers, &(&1.username == person)))
   end
 
+  @doc "The app's logo, small, with its name for screen readers."
+  def brand(assigns) do
+    ~H"""
+    <img class="brand" src="/images/logo.png" alt="Shipshit" width="32" height="32" />
+    """
+  end
+
   # ---- the group form
 
   attr :error, :string, default: nil

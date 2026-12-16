@@ -10,7 +10,7 @@ defmodule ShipshitWeb.SettingsLive do
 
   use ShipshitWeb, :live_view
 
-  import ShipshitWeb.MapComponents, only: [group_form: 1]
+  import ShipshitWeb.MapComponents, only: [brand: 1, group_form: 1]
 
   alias Shipshit.Watching
 
@@ -103,7 +103,7 @@ defmodule ShipshitWeb.SettingsLive do
     <main class="page" id="page">
       <header class="page">
         <div>
-          <h1>Settings</h1>
+          <h1><.brand /> Settings</h1>
           <p class="sub">The group Shipshit watches, and how it signs in to GitLab.</p>
         </div>
         <div class="stamp">

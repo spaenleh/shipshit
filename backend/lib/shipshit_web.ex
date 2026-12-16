@@ -17,7 +17,7 @@ defmodule ShipshitWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets)
+  def static_paths, do: ~w(assets images favicon.ico)
 
   def router do
     quote do
