@@ -37,6 +37,13 @@ pub enum Request {
         #[serde(skip_serializing_if = "Option::is_none")]
         activation_token: Option<String>,
     },
+    /// The shell found a newer Release than this install. Replies `{}` at once.
+    UpdateAvailable { version: String },
+    /// `shipshit update`, or the shell, installed `version` (such as `0.1.0`) over the running app's
+    /// install: its update notice offers Restart. Replies `{}` at once.
+    UpdateInstalled { version: String },
+    /// Installing the Update failed, for this reason. Replies `{}` at once.
+    UpdateFailed { message: String },
 }
 
 /// The app's answer to a request: `ok` with what the request returns, or `err`.

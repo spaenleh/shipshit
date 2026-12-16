@@ -374,3 +374,36 @@ fn the_skill_documents_every_command_the_cli_has() {
         assert!(skill.contains(&format!("shipshit {command}")), "the skill documents `{command}`");
     }
 }
+
+#[test]
+fn update_with_a_release_server_that_has_nothing_newer_says_it_is_up_to_date() {
+    let mut github = mockito::Server::new();
+    let _list =
+        github.mock("GET", "/repos/acme/shipshit/releases").match_query(mockito::Matcher::Any).with_body("[]").create();
+    let dir = tempfile::Builder::new().prefix("shs").tempdir().unwrap();
+
+    let output = Command::new(env!("CARGO_BIN_EXE_shipshit"))
+        .arg("update")
+        .env("SHIPSHIT_STATE_DIR", dir.path())
+        .env("SHIPSHIT_RELEASES_API", format!("{}/repos/acme/shipshit", github.url()))
+        .output()
+        .unwrap();
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output), format!("shipshit {} is up to date\n", env!("CARGO_PKG_VERSION")));
+}
+
+#[test]
+fn update_without_reaching_the_releases_fails_on_stderr() {
+    let dir = tempfile::Builder::new().prefix("shs").tempdir().unwrap();
+
+    let output = Command::new(env!("CARGO_BIN_EXE_shipshit"))
+        .arg("update")
+        .env("SHIPSHIT_STATE_DIR", dir.path())
+        .env("SHIPSHIT_RELEASES_API", "http://127.0.0.1:1/repos/acme/shipshit")
+        .output()
+        .unwrap();
+
+    assert_eq!(output.status.code(), Some(1));
+    assert!(stderr(&output).contains("can't look for a newer release of shipshit"));
+}

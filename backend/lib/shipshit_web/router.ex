@@ -13,7 +13,11 @@ defmodule ShipshitWeb.Router do
   scope "/", ShipshitWeb do
     pipe_through :browser
 
-    live "/", MapLive
-    live "/settings", SettingsLive
+    live_session :window,
+      on_mount: [ShipshitWeb.UpdateNotice],
+      layout: {ShipshitWeb.Layouts, :window} do
+      live "/", MapLive
+      live "/settings", SettingsLive
+    end
   end
 end

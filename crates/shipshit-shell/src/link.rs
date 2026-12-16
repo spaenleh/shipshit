@@ -10,6 +10,9 @@ use shipshit::Paths;
 use shipshit::ipc::proto::VERSION as PROTOCOL;
 use thiserror::Error;
 
+/// How long the backend has to answer a one-shot request: it answers at once.
+const REPLY_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
+
 /// Why the link to the backend failed.
 #[derive(Debug, Error)]
 pub enum LinkError {
@@ -33,6 +36,21 @@ pub(crate) enum Request {
     /// Raise the Window: shipshit was launched again while it runs. The launch's XDG activation
     /// token lets the compositor allow it.
     Show { activation_token: Option<String> },
+    /// Install the Release found by the last check.
+    Install,
+    /// Restart the app into the installed Update.
+    Restart,
+}
+
+/// What the shell tells the backend about the Update.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) enum Report {
+    /// A newer Release than this install exists.
+    Available(String),
+    /// The Release is installed.
+    Installed(String),
+    /// Installing failed, for this reason.
+    Failed(String),
 }
 
 /// The attached connection the backend's requests arrive on.
@@ -67,11 +85,38 @@ impl Link {
                 return Ok(None);
             }
             let message: Value = serde_json::from_str(&line).map_err(LinkError::Malformed)?;
-            // A newer backend may ask for more than this shell knows; it can't be answered.
-            if message["event"].as_str() == Some("show") {
-                let activation_token = message["activation_token"].as_str().map(str::to_owned);
-                return Ok(Some(Request::Show { activation_token }));
+            match message["event"].as_str() {
+                Some("show") => {
+                    let activation_token = message["activation_token"].as_str().map(str::to_owned);
+                    return Ok(Some(Request::Show { activation_token }));
+                }
+                Some("install") => return Ok(Some(Request::Install)),
+                Some("restart") => return Ok(Some(Request::Restart)),
+                // A newer backend may ask for more than this shell knows; it can't be answered.
+                _ => {}
             }
         }
+    }
+}
+
+/// Tells the backend serving `paths` how the Update stands.
+pub(crate) fn report(paths: &Paths, report: &Report) -> Result<(), LinkError> {
+    let request = match report {
+        Report::Available(version) => json!({"v": PROTOCOL, "op": "update_available", "version": version}),
+        Report::Installed(version) => json!({"v": PROTOCOL, "op": "update_installed", "version": version}),
+        Report::Failed(message) => json!({"v": PROTOCOL, "op": "update_failed", "message": message}),
+    };
+    let mut stream = UnixStream::connect(paths.socket()).map_err(LinkError::Connect)?;
+    stream.set_read_timeout(Some(REPLY_TIMEOUT)).map_err(LinkError::Read)?;
+    writeln!(stream, "{request}").map_err(LinkError::Write)?;
+    let mut line = String::new();
+    BufReader::new(stream).read_line(&mut line).map_err(LinkError::Read)?;
+    let reply: Value = serde_json::from_str(&line).map_err(LinkError::Malformed)?;
+    if reply.get("ok").is_some() {
+        return Ok(());
+    }
+    match reply["err"]["message"].as_str() {
+        Some(message) => Err(LinkError::Refused(message.to_owned())),
+        None => Err(LinkError::NoReply),
     }
 }

@@ -42,6 +42,7 @@ defmodule Shipshit.Application do
         stdin_children() ++
         [
           Shipshit.Shell,
+          Shipshit.Updates,
           # Runtime options for the endpoint go here, not in `init/2`, which Phoenix deprecates.
           {ShipshitWeb.Endpoint, secret_key_base: secret}
         ]

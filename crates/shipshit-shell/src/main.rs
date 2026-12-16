@@ -12,8 +12,13 @@ use std::time::Duration;
 
 use anyhow::{Context, Result, bail};
 use shipshit::Paths;
+use shipshit::Settings;
 use shipshit::backend_start::{CLI_ENV, current_exe};
-use shipshit_shell::{Backend, Desktop, ReadyError, Source, is_backend_page, open_in_browser, serve};
+use shipshit::update::{Releases, Updater, clear_replaced, installed_exe};
+use shipshit_shell::{
+    Backend, CHECK_EVERY, Desktop, ReadyError, Source, Updates, is_backend_page, open_in_browser, relaunch, serve,
+    watch_updates,
+};
 use tauri::webview::NewWindowResponse;
 use tauri::{AppHandle, Manager, RunEvent, WebviewUrl, WebviewWindowBuilder};
 
@@ -51,6 +56,10 @@ fn run(args: &[String]) -> Result<()> {
     if shipshit::ipc::raise_running(&paths) {
         return Ok(());
     }
+    // No backend runs, so none runs from a bundle an Update replaced.
+    if let Ok(exe) = cli().and_then(|cli| Ok(cli.canonicalize()?)) {
+        clear_replaced(&installed_exe(&exe));
+    }
     let source = Source::choose(args, std::env::var_os("SHIPSHIT_RELEASE").map(PathBuf::from), cli()?)?;
     let mut backend = Backend::launch(source.command()).context("can't start the shipshit backend")?;
     match backend.wait_ready(START_TIMEOUT) {
@@ -66,7 +75,13 @@ fn run(args: &[String]) -> Result<()> {
     let port = backend.port();
     let url = backend.window_url().parse().context("the backend's address is not a URL")?;
     let token = backend.token().to_owned();
+    // The update replaces the `shipshit` install: the shell itself runs from an unpacked copy.
+    let cli = cli()?.canonicalize().context("can't find the shipshit install")?;
+    let updates = Arc::new(Updates::new(Updater::new(Releases::from_env(), cli.clone()), Settings::file(&paths)));
     let backend = Arc::new(Mutex::new(Some(backend)));
+    let restartable = backend.clone();
+    let restarting = Arc::new(AtomicBool::new(false));
+    let watching_restart = restarting.clone();
     let watched = backend.clone();
     let failed = Arc::new(AtomicBool::new(false));
     let watching_failed = failed.clone();
@@ -90,18 +105,31 @@ fn run(args: &[String]) -> Result<()> {
                 .build()?;
 
             // What the backend asks of the shell: raising the Window.
-            let desktop: Arc<dyn Desktop> = Arc::new(AppDesktop { handle: app.handle().clone() });
+            let desktop: Arc<dyn Desktop> = Arc::new(AppDesktop {
+                handle: app.handle().clone(),
+                backend: restartable,
+                restarting,
+                paths: paths.clone(),
+                installed: installed_exe(&cli),
+            });
+            let (served, checked) = (paths.clone(), updates.clone());
             std::thread::spawn(move || {
-                if let Err(error) = serve(&paths, &token, desktop) {
+                if let Err(error) = serve(&served, &token, updates, desktop) {
                     eprintln!("shipshit: the link to the backend ended: {error:#}");
                 }
             });
+            // The check for a newer Release, at launch and then daily (ADR 0003).
+            watch_updates(paths, checked, CHECK_EVERY);
 
             // The backend can end under the open Window, as when something kills it.
             let handle = app.handle().clone();
             std::thread::spawn(move || {
                 loop {
                     std::thread::sleep(WATCH);
+                    // A restart stops the backend on purpose, and exits when it is done.
+                    if watching_restart.load(Ordering::SeqCst) {
+                        continue;
+                    }
                     let gone = watched.lock().map_or(true, |mut b| b.as_mut().is_none_or(|b| b.exited().is_some()));
                     if gone {
                         watching_failed.store(true, Ordering::SeqCst);
@@ -132,9 +160,34 @@ fn run(args: &[String]) -> Result<()> {
 /// What the backend asks of the shell, done with the Window and the OS.
 struct AppDesktop {
     handle: AppHandle,
+    backend: Arc<Mutex<Option<Backend>>>,
+    /// Set while a restart stops the backend, so the watcher doesn't take that for a crash.
+    restarting: Arc<AtomicBool>,
+    paths: Paths,
+    /// The binary of the install, which an Update has replaced: what a restart runs.
+    installed: PathBuf,
 }
 
 impl Desktop for AppDesktop {
+    fn restart(&self) {
+        self.restarting.store(true, Ordering::SeqCst);
+        let backend = self.backend.lock().ok().and_then(|mut slot| slot.take());
+        let (handle, paths, installed) = (self.handle.clone(), self.paths.clone(), self.installed.clone());
+        std::thread::spawn(move || {
+            let restarted = match backend {
+                Some(backend) => relaunch(backend, &paths, &installed, STOP_GRACE).map_err(anyhow::Error::new),
+                None => Err(anyhow::anyhow!("the backend is already gone")),
+            };
+            match restarted {
+                Ok(()) => handle.exit(0),
+                Err(error) => {
+                    eprintln!("shipshit: can't restart: {error:#}");
+                    handle.exit(1);
+                }
+            }
+        });
+    }
+
     fn show(&self, activation_token: Option<&str>) {
         let Some(window) = self.handle.get_webview_window("main") else { return };
         let token = activation_token.map(str::to_owned);

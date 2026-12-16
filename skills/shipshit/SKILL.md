@@ -23,6 +23,7 @@ Ids are `<repo>!<number>`, such as `backend!34`; a base branch is `<repo>:<branc
 - `shipshit map`: the whole snapshot: every merge request by repository, the base branches, and every dependency (`from -> to (type)`, type is `stack`, `base`, `holds` or `needs`).
 - `shipshit refresh`: fetch the group again; prints the group and when the data is from.
 - `shipshit watch <host> <group> [--no-refresh]`: choose the group to watch (`shipshit watch gitlab.com my-team/my-project`) and fetch it. Replaces the earlier group and its snapshot.
+- `shipshit update`: update shipshit itself to the newest release, in place; a human's command, not part of answering questions.
 - `shipshit app [--headless]`, `shipshit` alone: open the app.
 - `shipshit agent-help`: print this guide.
 

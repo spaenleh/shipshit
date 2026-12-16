@@ -15,7 +15,9 @@ use std::process::ExitCode;
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 
-use shipshit::ipc::{ErrorCode, Request};
+use shipshit::backend_start::current_exe;
+use shipshit::ipc::{self, ErrorCode, Request};
+use shipshit::update::{Releases, Updater};
 use shipshit::{Paths, render};
 
 /// What `--help` tells an agent, after the commands.
@@ -45,6 +47,10 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Updates shipshit to the newest release, in place: the newest stable one, or with a
+    /// pre-release installed the newest of any. Tells the running app, which then offers a
+    /// restart into it. Exits 0 when it updated or was already up to date, 1 on error
+    Update,
     /// Prints the guide for agents (the same as skills/shipshit/SKILL.md)
     AgentHelp,
     /// Opens the app: the Window, or with --headless only what the CLI needs
@@ -123,6 +129,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
     let paths = Paths::from_env();
     match cli.command {
         None => backend::run(&paths, false),
+        Some(Command::Update) => update(&paths),
         Some(Command::AgentHelp) => {
             print!("{}", agent_help());
             Ok(ExitCode::SUCCESS)
@@ -165,4 +172,28 @@ fn hint(code: ErrorCode, message: &str) -> String {
         ErrorCode::NoAccess => format!("{message}; open Settings in the app to save a token, or set GITLAB_TOKEN"),
         _ => message.to_owned(),
     }
+}
+
+/// `update`: installs the newest release this install is offered, then tells the running app, if
+/// any. This binary is the old one, so it speaks the running app's protocol.
+fn update(paths: &Paths) -> Result<ExitCode> {
+    let exe = current_exe().context("can't find the shipshit binary")?;
+    let updater = Updater::new(Releases::from_env(), exe);
+    let running = updater.running().clone();
+    let Some(release) = updater.newer().context("can't look for a newer release of shipshit")? else {
+        println!("shipshit {running} is up to date");
+        return Ok(ExitCode::SUCCESS);
+    };
+    updater.install(&release).with_context(|| format!("can't update shipshit to {}", release.version))?;
+    let version = &release.version;
+    // Never launches the app: only one already running needs telling.
+    match ipc::connect(paths) {
+        Ok(app) => {
+            // Best-effort: an app too old to understand still runs the old binary until restarted.
+            let _ = app.call(Request::UpdateInstalled { version: version.to_string() });
+            println!("updated shipshit {running} -> {version}; restart the app to use it");
+        }
+        Err(_) => println!("updated shipshit {running} -> {version}"),
+    }
+    Ok(ExitCode::SUCCESS)
 }

@@ -7,14 +7,18 @@
 
 mod browser;
 mod link;
+mod relaunch;
 mod serve;
 mod source;
+mod updates;
 
 pub use browser::{is_backend_page, open_in_browser};
 
 pub use link::LinkError;
+pub use relaunch::{RelaunchError, relaunch};
 pub use serve::{Desktop, serve};
 pub use source::{Source, SourceError};
+pub use updates::{CHECK_EVERY, InstallError, Updates, check_and_report, watch_updates};
 
 use std::fs::File;
 use std::io::{self, Read};

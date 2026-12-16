@@ -56,6 +56,10 @@ defmodule Shipshit.Socket.Connection do
     {:ok, %{}}
   end
 
+  defp answer(%{"op" => op} = request)
+       when op in ["update_available", "update_installed", "update_failed"],
+       do: ShellLink.report(request)
+
   defp answer(%{"op" => "map"}), do: read(&Report.map/1)
   defp answer(%{"op" => "first"}), do: read(&Report.first/1)
 

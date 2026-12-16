@@ -9,5 +9,8 @@ pub mod ipc;
 mod paths;
 pub mod payload;
 pub mod render;
+mod settings;
+pub mod update;
 
 pub use paths::Paths;
+pub use settings::{Settings, SettingsError};
