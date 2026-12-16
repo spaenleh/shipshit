@@ -4,6 +4,7 @@ defmodule Shipshit.WatchingTest do
 
   alias Shipshit.Fixtures
   alias Shipshit.Forge.Fake
+  alias Shipshit.Forge.TokenStore
   alias Shipshit.Watching
 
   setup do
@@ -116,7 +117,7 @@ defmodule Shipshit.WatchingTest do
 
     test "a token pasted for the host is saved, never shown back in full, and for that host only" do
       assert :ok = Watching.save_token("git.example.test", "glpat-abcdef1234")
-      on_exit(fn -> Shipshit.Forge.TokenStore.delete("git.example.test") end)
+      on_exit(fn -> TokenStore.delete("git.example.test") end)
 
       assert Watching.token_hint("git.example.test") == "…1234"
       assert Watching.token_hint("other.example.test") == nil

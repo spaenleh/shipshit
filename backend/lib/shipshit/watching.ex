@@ -12,7 +12,11 @@ defmodule Shipshit.Watching do
   use Ash.Domain, otp_app: :shipshit
 
   alias Shipshit.Derivation
+  alias Shipshit.Forge
+  alias Shipshit.Forge.Credentials
+  alias Shipshit.Forge.Host
   alias Shipshit.Forge.TokenStore
+  alias Shipshit.Refresh
   alias Shipshit.Watching.BaseBranch
   alias Shipshit.Watching.Dependency
   alias Shipshit.Watching.Group
@@ -75,6 +79,47 @@ defmodule Shipshit.Watching do
   """
   @spec save_token(String.t(), String.t()) :: :ok | {:error, String.t()}
   defdelegate save_token(host, token), to: TokenStore, as: :save
+
+  @doc "Forgets the token stored for `host`. Tokens from `glab` or the environment are not ours to remove."
+  @spec remove_token(String.t()) :: :ok
+  defdelegate remove_token(host), to: TokenStore, as: :delete
+
+  @typedoc "What is known about a host's credentials, without the tokens themselves."
+  @type token_status :: %{
+          host: String.t(),
+          stored: String.t() | nil,
+          sources: [Credentials.source()]
+        }
+
+  @doc """
+  The credentials of `host` as they stand: the hint of the stored token, and which sources have
+  a token at all, in the order they are tried. No token is returned, and GitLab is not asked.
+  """
+  @spec token_status(String.t()) :: token_status()
+  def token_status(host) do
+    sources = Credentials.gitlab_sources(%Host{host: host}, Credentials.from_env())
+    %{host: host, stored: TokenStore.hint(host), sources: Enum.map(sources, &elem(&1, 0))}
+  end
+
+  @doc "The hosts whose token the user can set: the watched one, and any that has one stored."
+  @spec token_hosts() :: [String.t()]
+  def token_hosts do
+    watched = with %Group{host: host} <- watched_group(), do: [host]
+    Enum.uniq(List.wrap(watched) ++ TokenStore.hosts())
+  end
+
+  @doc """
+  Asks GitLab whether the credentials of `host`, as they resolve now, work: as which user and from
+  which source, or why not (worded for the user). Blocks on the network.
+  """
+  @spec test_access(String.t()) ::
+          {:ok, %{username: String.t(), source: Credentials.source()}} | {:error, String.t()}
+  def test_access(host) do
+    case Forge.check_access(%Host{host: host, api_base: Refresh.api_base(host)}) do
+      {:ok, access} -> {:ok, access}
+      {:error, reason} -> {:error, Forge.error_message(reason)}
+    end
+  end
 
   @doc "The last characters of the token stored for `host`, as `…abcd`, or `nil` when none is."
   @spec token_hint(String.t()) :: String.t() | nil

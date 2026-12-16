@@ -66,19 +66,41 @@ defmodule Shipshit.Forge.GitLab do
   defp context(host) do
     api = Host.api_base(host)
 
-    case Credentials.gitlab_tokens(host, Credentials.from_env()) do
+    case Credentials.gitlab_sources(host, Credentials.from_env()) do
       [] -> {:error, {:no_credentials, host.host}}
-      tokens -> accepted(host, api, tokens)
+      sources -> accepted(host, api, sources)
     end
   end
 
-  defp accepted(host, _api, []), do: {:error, {:unauthorized, host.host}}
+  defp accepted(host, api, sources) do
+    with {:ok, _source, token, _response} <- first_accepted(host, api, sources),
+         do: {:ok, %{host: host, api: api, token: token}}
+  end
 
-  defp accepted(host, api, [token | rest]) do
+  defp first_accepted(host, _api, []), do: {:error, {:unauthorized, host.host}}
+
+  defp first_accepted(host, api, [{source, token} | rest]) do
     case Http.get(host, api <> "/user", [{"private-token", token}]) do
-      {:ok, %{status: 401}} -> accepted(host, api, rest)
-      {:ok, _response} -> {:ok, %{host: host, api: api, token: token}}
+      {:ok, %{status: 401}} -> first_accepted(host, api, rest)
+      {:ok, response} -> {:ok, source, token, response}
       {:error, _reason} = error -> error
+    end
+  end
+
+  @impl Shipshit.Forge
+  def check_access(%Host{} = host) do
+    api = Host.api_base(host)
+
+    case Credentials.gitlab_sources(host, Credentials.from_env()) do
+      [] ->
+        {:error, {:no_credentials, host.host}}
+
+      sources ->
+        with {:ok, source, _token, response} <- first_accepted(host, api, sources),
+             {:ok, user} <- Http.decode(host, response) do
+          {:ok,
+           %{username: user["username"] || user["name"] || "an unnamed user", source: source}}
+        end
     end
   end
 

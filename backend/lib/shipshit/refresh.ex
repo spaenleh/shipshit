@@ -40,6 +40,10 @@ defmodule Shipshit.Refresh do
   # behind a proxy. `config :shipshit, :api_bases, %{"git.example.com" => "https://example.com/gitlab/api/v4"}`.
   defp api_bases, do: Application.get_env(:shipshit, :api_bases, %{})
 
+  @doc "The API base configured for `host`, if it isn't `https://<host>/api/v4`."
+  @spec api_base(String.t()) :: String.t() | nil
+  def api_base(host), do: api_bases()[host]
+
   # A Base Branch whose commits can't be read holds nothing known: the map is still useful, so
   # this logs and carries on.
   defp held(host, lookups) do

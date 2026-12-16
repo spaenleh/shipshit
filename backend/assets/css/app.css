@@ -160,3 +160,10 @@ h3.sep { font: 500 12.5px var(--body); color: var(--muted); margin: 8px 0 0; }
 .groupform label { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--muted); }
 .groupform input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; min-width: 220px; }
 .banner { flex-basis: 100%; margin: 0; padding: 8px 12px; border-radius: 6px; color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--red) 40%, var(--line)); }
+.ok { color: var(--green); margin: 0; flex-basis: 100%; }
+.result { margin: 4px 0 0; padding: 8px 12px; border-radius: 6px; color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--surface)); }
+.result.ok { color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--surface)); }
+.howto { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; max-width: 80ch; }
+.howto summary { cursor: pointer; font-weight: 600; }
+.howto ol { margin: 8px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.banner a { margin-left: 8px; font-weight: 600; }

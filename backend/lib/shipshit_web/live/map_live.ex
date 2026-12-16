@@ -29,11 +29,20 @@ defmodule ShipshitWeb.MapLive do
        fit?: false,
        selected: nil,
        refreshing?: false,
-       changing?: false,
        no_access: nil,
        error: nil
      )
-     |> load()}
+     |> load()
+     |> refresh_when_new()}
+  end
+
+  # A Group chosen in Settings has not been fetched yet: do it as the page opens.
+  defp refresh_when_new(socket) do
+    group = socket.assigns.group
+
+    if (connected?(socket) and group) && is_nil(group.refreshed_at),
+      do: refresh(socket),
+      else: socket
   end
 
   defp load(socket) do
@@ -50,23 +59,12 @@ defmodule ShipshitWeb.MapLive do
   def handle_event("watch", %{"group" => %{"host" => host, "path" => path}}, socket) do
     case Watching.watch(host, path) do
       {:ok, _group} ->
-        {:noreply,
-         socket |> assign(changing?: false, error: nil, selected: nil) |> load() |> refresh()}
+        {:noreply, socket |> assign(error: nil, selected: nil) |> load() |> refresh()}
 
       {:error, error} ->
         {:noreply, assign(socket, error: Exception.message(error))}
     end
   end
-
-  def handle_event("save_token", %{"access" => %{"token" => token}}, socket) do
-    case Watching.save_token(socket.assigns.group.host, token) do
-      :ok -> {:noreply, socket |> assign(no_access: nil, error: nil) |> refresh()}
-      {:error, message} -> {:noreply, assign(socket, error: message)}
-    end
-  end
-
-  def handle_event("change_group", _params, socket),
-    do: {:noreply, assign(socket, changing?: !socket.assigns.changing?)}
 
   def handle_event("refresh", _params, socket), do: {:noreply, refresh(socket)}
 
@@ -177,29 +175,17 @@ defmodule ShipshitWeb.MapLive do
           <button class="chip" id="refresh" phx-click="refresh" disabled={@refreshing?}>
             {if @refreshing?, do: "Refreshing…", else: "Refresh"}
           </button>
-          <button class="linkbtn" id="change-group" phx-click="change_group">
-            {@group.host}: change group
-          </button>
+          <.link class="linkbtn" id="settings-link" navigate={~p"/settings"}>
+            Settings ({@group.host})
+          </.link>
         </div>
       </header>
 
-      <.group_form
-        :if={@changing?}
-        error={@error}
-        host={@group.host}
-        path={@group.path}
-        cancel?={true}
-      />
-      <p :if={@error && !@changing? && !@no_access} class="banner" role="alert" id="error">
-        {@error}
+      <p :if={@error && !@no_access} class="banner" role="alert" id="error">{@error}</p>
+      <p :if={@no_access} class="banner" role="alert" id="no-access">
+        No access to {@group.host}: {@no_access}
+        <.link id="no-access-settings" navigate={~p"/settings"}>Set a token in Settings</.link>
       </p>
-      <.access_form
-        :if={@no_access}
-        host={@group.host}
-        message={@no_access}
-        hint={Watching.token_hint(@group.host)}
-        error={@error}
-      />
 
       <div class="controls">
         <div class="group" id="people">

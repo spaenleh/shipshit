@@ -41,6 +41,27 @@ defmodule Shipshit.Forge.Fake do
   @spec calls() :: [tuple()]
   def calls, do: Agent.get(__MODULE__, &Enum.reverse(&1.calls))
 
+  @doc "Makes the credentials count as `username`'s, from `source`, for `check_access/1`."
+  @spec put_access(String.t(), atom()) :: :ok
+  def put_access(username, source \\ :stored),
+    do: Agent.update(__MODULE__, &Map.put(&1, :access, %{username: username, source: source}))
+
+  @impl Shipshit.Forge
+  def check_access(host) do
+    Agent.get_and_update(__MODULE__, fn state ->
+      state = %{state | calls: [{:check_access, host.host} | state.calls]}
+
+      reply =
+        cond do
+          state.failure -> {:error, state.failure}
+          state[:access] -> {:ok, state.access}
+          true -> {:error, {:no_credentials, host.host}}
+        end
+
+      {reply, state}
+    end)
+  end
+
   @impl Shipshit.Forge
   def merge_requests(host, path) do
     Agent.get_and_update(__MODULE__, fn state ->

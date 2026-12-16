@@ -44,7 +44,15 @@ defmodule Shipshit.Forge.Credentials do
   answers 401. The OS keyring is never read.
   """
   @spec gitlab_tokens(Host.t(), sources()) :: [String.t()]
-  def gitlab_tokens(%Host{} = host, sources) do
+  def gitlab_tokens(%Host{} = host, sources),
+    do: host |> gitlab_sources(sources) |> Enum.map(&elem(&1, 1))
+
+  @typedoc "Where a token came from."
+  @type source :: :stored | :glab | :env | :host | :config
+
+  @doc "`gitlab_tokens/2`, each with the source it came from; a token two sources have counts for the first."
+  @spec gitlab_sources(Host.t(), sources()) :: [{source(), String.t()}]
+  def gitlab_sources(%Host{} = host, sources) do
     # `glab` answers with its environment's token whatever the host: ask for its config only.
     clean = for variable <- @token_variables, do: {variable, nil}
     env_host = bare_host(sources.env["GITLAB_HOST"] || "gitlab.com")
@@ -53,17 +61,20 @@ defmodule Shipshit.Forge.Credentials do
       if String.downcase(env_host) == String.downcase(host.host),
         do: non_empty(sources.env["GITLAB_TOKEN"])
 
-    [
-      TokenStore.fetch(host.host),
+    glab =
       cli_token(sources.glab, ["config", "get", "token", "--host", host.host], sources,
         env: clean
-      ),
-      env_token,
-      non_empty(host.token),
-      configured(host, sources.config)
+      )
+
+    [
+      stored: TokenStore.fetch(host.host),
+      glab: glab,
+      env: env_token,
+      host: non_empty(host.token),
+      config: configured(host, sources.config)
     ]
-    |> Enum.reject(&is_nil/1)
-    |> Enum.uniq()
+    |> Enum.reject(fn {_source, token} -> is_nil(token) end)
+    |> Enum.uniq_by(&elem(&1, 1))
   end
 
   # `GITLAB_HOST` is taken by `glab` with or without a scheme.

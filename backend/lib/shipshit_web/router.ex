@@ -14,5 +14,6 @@ defmodule ShipshitWeb.Router do
     pipe_through :browser
 
     live "/", MapLive
+    live "/settings", SettingsLive
   end
 end

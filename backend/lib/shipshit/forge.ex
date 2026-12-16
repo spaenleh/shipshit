@@ -38,6 +38,16 @@ defmodule Shipshit.Forge do
   @callback held_merge_requests(Host.t(), Dependencies.base_lookup()) ::
               {:ok, [pos_integer()]} | {:error, reason()}
 
+  @typedoc "Who the credentials, as they resolve now, are GitLab's for, and where they came from."
+  @type access :: %{username: String.t(), source: Shipshit.Forge.Credentials.source()}
+
+  @doc "Whether GitLab takes any of the host's tokens, and as which user. Blocks on the network."
+  @callback check_access(Host.t()) :: {:ok, access()} | {:error, reason()}
+
+  @doc "Whether GitLab takes any of the host's tokens, and as which user. Blocks on the network."
+  @spec check_access(Host.t()) :: {:ok, access()} | {:error, reason()}
+  def check_access(host), do: adapter().check_access(host)
+
   @doc "Every open Merge Request of `group_path`. Blocks on the network."
   @spec merge_requests(Host.t(), String.t()) :: {:ok, [MergeRequest.t()]} | {:error, reason()}
   def merge_requests(host, group_path), do: adapter().merge_requests(host, group_path)
@@ -52,9 +62,8 @@ defmodule Shipshit.Forge do
   @doc "A Forge failure, worded for the person who reads it, with what to check."
   @spec error_message(reason()) :: String.t()
   def error_message({:no_credentials, host}) do
-    "no credentials for #{host}: log in with `glab auth login --hostname #{host}` (if glab keeps " <>
-      "its token in the keyring, set GITLAB_TOKEN and GITLAB_HOST instead), or paste a token into " <>
-      "#{Path.join(Shipshit.StateDir.path(), "config.toml")}: [[hosts]] host = \"#{host}\" token = \"<your token>\""
+    "no credentials for #{host}: save a personal access token for it in Settings, or set " <>
+      "GITLAB_TOKEN (with GITLAB_HOST) and restart"
   end
 
   def error_message({:unauthorized, host}),

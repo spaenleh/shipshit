@@ -60,6 +60,15 @@ defmodule Shipshit.Forge.TokenStore do
     :ok
   end
 
+  @doc "The hosts a token is stored for (as the file names them: lower case, made safe)."
+  @spec hosts() :: [String.t()]
+  def hosts do
+    case File.ls(Path.join(StateDir.path(), "tokens")) do
+      {:ok, names} -> names |> Enum.reject(&String.ends_with?(&1, ".tmp")) |> Enum.sort()
+      {:error, _reason} -> []
+    end
+  end
+
   @doc "The last characters of the stored token, as `…abcd`, or `nil` when there is none."
   @spec hint(String.t()) :: String.t() | nil
   def hint(host) do
