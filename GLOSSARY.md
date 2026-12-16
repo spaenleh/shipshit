@@ -58,5 +58,30 @@ The strip of the Map for one repository.
 **On their own**:
 Merge Requests that neither wait for another nor hold one back, so they are not on the Map.
 
+## Access and the CLI
+
+**Token**:
+The personal access token (scope `read_api`) the user saves in Settings for one host. It is kept in the state directory for that host only, never shown back in full, and tried before the other sources (`glab`'s config, `GITLAB_TOKEN`, `config.toml`). GitLab refusing one means the next is tried.
+_Avoid_: Password, API key, credentials (the sources together are the credentials)
+
+**Settings**:
+The page where the user chooses the Group and saves, removes and tests the Token of each host.
+
+**CLI**:
+The `shipshit` command: with no arguments it opens the app, with a subcommand it asks the running app what the Window shows (`map`, `first`, `moves`, `show`, `refresh`, `watch`) and prints it as text or JSON.
+_Avoid_: Client (the CLI is the client of the socket)
+
+**Socket**:
+The local Unix socket the backend serves the CLI (and the shell) on, speaking line-delimited JSON, one request and one reply per connection.
+
+**Shell**:
+The Tauri program that starts the backend, shows the Window, raises it when the app is launched again, and installs and restarts into an Update.
+
+**Release** and **Update**:
+A Release is a published version of shipshit on GitHub, with one asset per platform and a `SHA256SUMS`. An Update is installing a newer Release over the running install, offered by the Window's notice (Update, then Restart) or done by `shipshit update`.
+
+**Payload**:
+The backend's release and the Shell packed into the Linux binary, unpacked on first run into a directory named by their hash.
+
 **Window**:
 The one app window, showing the Map of the watched Group.

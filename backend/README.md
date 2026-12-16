@@ -23,7 +23,7 @@ A release serves no page without the shell's token (`SHIPSHIT_TOKEN`); run it by
 
 ## GitLab access
 
-The app reads GitLab's REST API with, in order: the token `glab config get token --host <host>` gives; `GITLAB_TOKEN` when `GITLAB_HOST` names the host (gitlab.com when unset); a `[[hosts]]` entry in `config.toml` in the state directory:
+The app reads GitLab's REST API with, in order, the first token GitLab accepts: the one saved in Settings; the token `glab config get token --host <host>` gives; `GITLAB_TOKEN` when `GITLAB_HOST` names the host (gitlab.com when unset); a `[[hosts]]` entry in `config.toml` in the state directory:
 
 ```toml
 [[hosts]]
@@ -31,4 +31,4 @@ host = "git.example.com"
 token = "<a personal access token with read_api>"
 ```
 
-A `glab` that keeps its token in the OS keyring has none to give; use one of the other two. A host whose API is not at `https://<host>/api/v4` is set with `config :shipshit, :api_bases, %{"host" => "https://…/api/v4"}`.
+A `glab` that keeps its token in the OS keyring has none to give (the keyring is never read). Easiest: open Settings in the app, which says how to make a token and saves it for the host (`tokens/<host>` in the state directory, mode 0600). A host whose API is not at `https://<host>/api/v4` is set with `config :shipshit, :api_bases, %{"host" => "https://…/api/v4"}`.
