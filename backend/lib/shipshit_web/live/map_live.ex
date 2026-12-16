@@ -30,6 +30,7 @@ defmodule ShipshitWeb.MapLive do
        selected: nil,
        refreshing?: false,
        changing?: false,
+       no_access: nil,
        error: nil
      )
      |> load()}
@@ -54,6 +55,13 @@ defmodule ShipshitWeb.MapLive do
 
       {:error, error} ->
         {:noreply, assign(socket, error: Exception.message(error))}
+    end
+  end
+
+  def handle_event("save_token", %{"access" => %{"token" => token}}, socket) do
+    case Watching.save_token(socket.assigns.group.host, token) do
+      :ok -> {:noreply, socket |> assign(no_access: nil, error: nil) |> refresh()}
+      {:error, message} -> {:noreply, assign(socket, error: message)}
     end
   end
 
@@ -95,13 +103,16 @@ defmodule ShipshitWeb.MapLive do
 
   defp refresh(socket) do
     socket
-    |> assign(refreshing?: true, error: nil)
+    |> assign(refreshing?: true, error: nil, no_access: nil)
     |> start_async(:refresh, &Watching.refresh_group/0)
   end
 
   @impl Phoenix.LiveView
   def handle_async(:refresh, {:ok, {:ok, _group}}, socket),
     do: {:noreply, socket |> assign(refreshing?: false) |> load()}
+
+  def handle_async(:refresh, {:ok, {:error, {:no_access, message}}}, socket),
+    do: {:noreply, assign(socket, refreshing?: false, no_access: message)}
 
   def handle_async(:refresh, {:ok, {:error, message}}, socket),
     do: {:noreply, assign(socket, refreshing?: false, error: message)}
@@ -179,7 +190,16 @@ defmodule ShipshitWeb.MapLive do
         path={@group.path}
         cancel?={true}
       />
-      <p :if={@error && !@changing?} class="banner" role="alert" id="error">{@error}</p>
+      <p :if={@error && !@changing? && !@no_access} class="banner" role="alert" id="error">
+        {@error}
+      </p>
+      <.access_form
+        :if={@no_access}
+        host={@group.host}
+        message={@no_access}
+        hint={Watching.token_hint(@group.host)}
+        error={@error}
+      />
 
       <div class="controls">
         <div class="group" id="people">

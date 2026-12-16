@@ -12,6 +12,7 @@ defmodule Shipshit.Watching do
   use Ash.Domain, otp_app: :shipshit
 
   alias Shipshit.Derivation
+  alias Shipshit.Forge.TokenStore
   alias Shipshit.Watching.BaseBranch
   alias Shipshit.Watching.Dependency
   alias Shipshit.Watching.Group
@@ -46,7 +47,7 @@ defmodule Shipshit.Watching do
   Blocks on the network; callers run it in a task. The error is worded for the person who has to
   act on it.
   """
-  @spec refresh_group() :: {:ok, Group.t()} | {:error, String.t()}
+  @spec refresh_group() :: {:ok, Group.t()} | {:error, String.t() | {:no_access, String.t()}}
   def refresh_group do
     case watched_group() do
       nil ->
@@ -55,10 +56,29 @@ defmodule Shipshit.Watching do
       group ->
         case refresh(group) do
           {:ok, group} -> {:ok, group}
-          {:error, error} -> {:error, Exception.message(error)}
+          {:error, error} -> {:error, refresh_error(error)}
         end
     end
   end
+
+  # An error on `:token` is GitLab refusing every token we have, or us having none.
+  defp refresh_error(%{errors: errors} = error) do
+    case Enum.find(errors, &(Map.get(&1, :field) == :token)) do
+      nil -> Exception.message(error)
+      access -> {:no_access, access.message}
+    end
+  end
+
+  @doc """
+  Stores a personal access token the user pasted for `host`, kept in the state directory for that
+  host only (see `Shipshit.Forge.TokenStore`). Errors say what is wrong with what was pasted.
+  """
+  @spec save_token(String.t(), String.t()) :: :ok | {:error, String.t()}
+  defdelegate save_token(host, token), to: TokenStore, as: :save
+
+  @doc "The last characters of the token stored for `host`, as `…abcd`, or `nil` when none is."
+  @spec token_hint(String.t()) :: String.t() | nil
+  defdelegate token_hint(host), to: TokenStore, as: :hint
 
   @doc """
   The map of the watched Group as of its last Refresh: the Merge Requests and Base Branches

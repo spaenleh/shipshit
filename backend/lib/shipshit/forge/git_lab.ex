@@ -61,10 +61,24 @@ defmodule Shipshit.Forge.GitLab do
         do: String.to_integer(number)
   end
 
+  # The first token GitLab doesn't refuse. A stale one (as `glab`'s config can hold while its
+  # real token is in the keyring) is skipped, and the next source is tried.
   defp context(host) do
-    case Credentials.gitlab_token(host, Credentials.from_env()) do
-      {:ok, token} -> {:ok, %{host: host, api: Host.api_base(host), token: token}}
-      {:error, :none} -> {:error, {:no_credentials, host.host}}
+    api = Host.api_base(host)
+
+    case Credentials.gitlab_tokens(host, Credentials.from_env()) do
+      [] -> {:error, {:no_credentials, host.host}}
+      tokens -> accepted(host, api, tokens)
+    end
+  end
+
+  defp accepted(host, _api, []), do: {:error, {:unauthorized, host.host}}
+
+  defp accepted(host, api, [token | rest]) do
+    case Http.get(host, api <> "/user", [{"private-token", token}]) do
+      {:ok, %{status: 401}} -> accepted(host, api, rest)
+      {:ok, _response} -> {:ok, %{host: host, api: api, token: token}}
+      {:error, _reason} = error -> error
     end
   end
 

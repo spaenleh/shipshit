@@ -1,8 +1,9 @@
 defmodule Shipshit.Forge.Credentials do
   @moduledoc """
-  Finding a token for a GitLab host: `glab`'s (it has none to give while it keeps tokens in the
-  OS keyring), then `GITLAB_TOKEN` if `host` is the one `GITLAB_HOST` names (gitlab.com when
-  unset), as `glab` does, then the token pasted for the host: on the `Shipshit.Forge.Host`, else in
+  Finding the tokens for a GitLab host: the one the user pasted in the app
+  (`Shipshit.Forge.TokenStore`), `glab`'s (the OS keyring is never read, so it has none to give
+  while it keeps tokens there), `GITLAB_TOKEN` if `host` is the one `GITLAB_HOST` names
+  (gitlab.com when unset), as `glab` does, then the token on the `Shipshit.Forge.Host`, else in
   the `[[hosts]]` entry of `config.toml` in the state directory. A token meant for one host
   never goes to another.
 
@@ -12,6 +13,7 @@ defmodule Shipshit.Forge.Credentials do
   """
 
   alias Shipshit.Forge.Host
+  alias Shipshit.Forge.TokenStore
 
   @token_variables ["GITLAB_TOKEN", "GITLAB_ACCESS_TOKEN", "OAUTH_TOKEN"]
 
@@ -35,24 +37,33 @@ defmodule Shipshit.Forge.Credentials do
       }
   end
 
-  @doc "A token for `host`, or `{:error, :none}`."
-  @spec gitlab_token(Host.t(), sources()) :: {:ok, String.t()} | {:error, :none}
-  def gitlab_token(%Host{} = host, sources) do
+  @doc """
+  Every token `host` can be tried with, in the order to try them, without repeats: the one pasted
+  in the app, `glab`'s, `GITLAB_TOKEN`, the one on the host, the one in `config.toml`. A source
+  that gives a stale token is no reason to stop at it: the caller tries the next when GitLab
+  answers 401. The OS keyring is never read.
+  """
+  @spec gitlab_tokens(Host.t(), sources()) :: [String.t()]
+  def gitlab_tokens(%Host{} = host, sources) do
     # `glab` answers with its environment's token whatever the host: ask for its config only.
     clean = for variable <- @token_variables, do: {variable, nil}
     env_host = bare_host(sources.env["GITLAB_HOST"] || "gitlab.com")
 
-    found =
+    env_token =
+      if String.downcase(env_host) == String.downcase(host.host),
+        do: non_empty(sources.env["GITLAB_TOKEN"])
+
+    [
+      TokenStore.fetch(host.host),
       cli_token(sources.glab, ["config", "get", "token", "--host", host.host], sources,
         env: clean
-      ) ||
-        if(String.downcase(env_host) == String.downcase(host.host),
-          do: non_empty(sources.env["GITLAB_TOKEN"])
-        ) ||
-        non_empty(host.token) ||
-        configured(host, sources.config)
-
-    if found, do: {:ok, found}, else: {:error, :none}
+      ),
+      env_token,
+      non_empty(host.token),
+      configured(host, sources.config)
+    ]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.uniq()
   end
 
   # `GITLAB_HOST` is taken by `glab` with or without a scheme.

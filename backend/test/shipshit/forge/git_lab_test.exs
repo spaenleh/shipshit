@@ -92,7 +92,7 @@ defmodule Shipshit.Forge.GitLabTest do
 
       {:ok, _} = GitLab.merge_requests(host, "team/invest")
 
-      [first | _] = Mock.requests(server)
+      first = Enum.find(Mock.requests(server), &(&1.path == @group))
       assert first.headers["private-token"] == "pasted"
       assert first.query =~ "state=opened"
       assert first.query =~ "scope=all"
@@ -147,6 +147,45 @@ defmodule Shipshit.Forge.GitLabTest do
     end
   end
 
+  describe "which token is used" do
+    # `/user` is the cheap request that tells whether GitLab takes a token.
+    defp accept_only(server, good) do
+      Mock.route(server, "GET", "/user", fn request ->
+        if request.headers["private-token"] == good,
+          do: {200, [], %{"id" => 1}},
+          else: {401, [], %{"message" => "401"}}
+      end)
+    end
+
+    @tag :tmp_dir
+    test "skips a refused token and uses the next source", %{server: server, tmp_dir: tmp} do
+      serve_group(server)
+      accept_only(server, "good")
+      glab = Path.join(tmp, "glab")
+      File.write!(glab, "#!/bin/sh\necho stale\n")
+      File.chmod!(glab, 0o755)
+      host = %Host{host: "gitlab.example.test", api_base: server.url, token: "good"}
+      sources = Application.fetch_env!(:shipshit, :credential_sources)
+      Application.put_env(:shipshit, :credential_sources, %{sources | glab: glab})
+      on_exit(fn -> Application.put_env(:shipshit, :credential_sources, sources) end)
+
+      assert {:ok, [_, _, _]} = GitLab.merge_requests(host, "team/invest")
+
+      keys =
+        for %{path: @group, headers: headers} <- Mock.requests(server),
+            do: headers["private-token"]
+
+      assert keys == ["good"]
+    end
+
+    test "says the token was refused when every source is", %{server: server, host: host} do
+      accept_only(server, "none-of-them")
+
+      assert {:error, {:unauthorized, "gitlab.example.test"}} =
+               GitLab.merge_requests(host, "team/invest")
+    end
+  end
+
   describe "what a Base Branch holds" do
     test "is the merge requests named in its merge commits, not in the others", %{
       server: server,
@@ -163,7 +202,7 @@ defmodule Shipshit.Forge.GitLabTest do
 
       assert {:ok, [43, 42, 40, 41]} = GitLab.held_merge_requests(host, lookup)
 
-      [request] = Mock.requests(server)
+      [request] = Enum.filter(Mock.requests(server), &(&1.path =~ "compare"))
       assert request.query == "from=develop&to=no-ticket%2Flane3-base"
     end
 

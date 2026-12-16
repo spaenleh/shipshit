@@ -99,7 +99,7 @@ defmodule Shipshit.WatchingTest do
       {:ok, first} = Watching.refresh_group()
       Fake.fail({:unauthorized, "git.example.test"})
 
-      assert {:error, message} = Watching.refresh_group()
+      assert {:error, {:no_access, message}} = Watching.refresh_group()
 
       assert message =~ "git.example.test refused the token"
       assert length(Watching.current_snapshot().edges) == 43
@@ -112,6 +112,15 @@ defmodule Shipshit.WatchingTest do
       assert {:error, message} = Watching.refresh_group()
 
       assert message =~ "the group team/missing doesn't exist"
+    end
+
+    test "a token pasted for the host is saved, never shown back in full, and for that host only" do
+      assert :ok = Watching.save_token("git.example.test", "glpat-abcdef1234")
+      on_exit(fn -> Shipshit.Forge.TokenStore.delete("git.example.test") end)
+
+      assert Watching.token_hint("git.example.test") == "…1234"
+      assert Watching.token_hint("other.example.test") == nil
+      assert {:error, "the token is empty" <> _} = Watching.save_token("git.example.test", " ")
     end
 
     test "refreshing with no Group chosen asks for one" do

@@ -27,8 +27,15 @@ defmodule Shipshit.Watching.Changes.ReplaceSnapshot do
     group = changeset.data
 
     case Refresh.snapshot(group.host, group.path) do
-      {:ok, snapshot} -> Ash.Changeset.set_context(changeset, %{snapshot: snapshot})
-      {:error, message} -> Ash.Changeset.add_error(changeset, field: :host, message: message)
+      {:ok, snapshot} ->
+        Ash.Changeset.set_context(changeset, %{snapshot: snapshot})
+
+      # The field says what is wrong, so the caller can ask for a token instead of only showing it.
+      {:error, {:no_access, message}} ->
+        Ash.Changeset.add_error(changeset, field: :token, message: message)
+
+      {:error, message} ->
+        Ash.Changeset.add_error(changeset, field: :host, message: message)
     end
   end
 end

@@ -163,4 +163,56 @@ defmodule ShipshitWeb.MapLiveTest do
 
     assert has_element?(view, "#move-#{mover} li", "backend !34")
   end
+
+  describe "when GitLab can't be read" do
+    setup do
+      on_exit(fn -> Shipshit.Forge.TokenStore.delete("git.example.test") end)
+      Fake.fail({:no_credentials, "git.example.test"})
+      {:ok, _} = Watching.watch("git.example.test", "team/invest")
+      :ok
+    end
+
+    test "says there is no access and asks for a token", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/")
+
+      view |> element("#refresh") |> render_click()
+      render_async(view)
+
+      assert has_element?(view, "#no-access", "No access to git.example.test")
+      assert has_element?(view, ~s|#access-form input[type=password][name="access[token]"]|)
+    end
+
+    test "a pasted token is saved for the host, never echoed, and the refresh is retried", %{
+      conn: conn
+    } do
+      group = Fixtures.invest_group()
+      Fake.put_group(group.group, group.merge_requests, group.held)
+      {:ok, _} = Watching.watch("git.example.test", group.group)
+      {:ok, view, _html} = live(conn, ~p"/")
+      view |> element("#refresh") |> render_click()
+      render_async(view)
+      Fake.fail(nil)
+
+      html =
+        view |> form("#access-form", access: %{token: "glpat-secret-1234"}) |> render_submit()
+
+      html = render_async(view) <> html
+
+      refute html =~ "glpat-secret-1234"
+      assert Shipshit.Forge.TokenStore.fetch("git.example.test") == "glpat-secret-1234"
+      assert has_element?(view, "#canvas .card")
+      refute has_element?(view, "#access-form")
+    end
+
+    test "a refused paste says only the last characters of what is stored", %{conn: conn} do
+      :ok = Watching.save_token("git.example.test", "glpat-stale-9999")
+      {:ok, view, _html} = live(conn, ~p"/")
+
+      view |> element("#refresh") |> render_click()
+      html = render_async(view)
+
+      assert has_element?(view, "#token-hint", "…9999")
+      refute html =~ "glpat-stale"
+    end
+  end
 end

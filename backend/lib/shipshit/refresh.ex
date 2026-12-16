@@ -13,8 +13,13 @@ defmodule Shipshit.Refresh do
   # How many Base Branches are looked up at once.
   @concurrency 8
 
-  @doc "The derived snapshot of the Group at `path` on `host`, or the error worded for the user."
-  @spec snapshot(String.t(), String.t()) :: {:ok, Derivation.snapshot()} | {:error, String.t()}
+  @doc """
+  The derived snapshot of the Group at `path` on `host`, or the error worded for the user. A
+  failure to get in (no token, or every token refused) is `{:error, {:no_access, message}}`, which
+  the page answers by asking for a token.
+  """
+  @spec snapshot(String.t(), String.t()) ::
+          {:ok, Derivation.snapshot()} | {:error, String.t() | {:no_access, String.t()}}
   def snapshot(host_name, path) do
     host = %Host{host: host_name, api_base: api_bases()[host_name]}
 
@@ -22,6 +27,9 @@ defmodule Shipshit.Refresh do
       {:ok, merge_requests} ->
         held = held(host, Derivation.base_lookups(merge_requests))
         {:ok, Derivation.derive(merge_requests, path, held)}
+
+      {:error, reason} when elem(reason, 0) in [:no_credentials, :unauthorized] ->
+        {:error, {:no_access, Forge.error_message(reason)}}
 
       {:error, reason} ->
         {:error, Forge.error_message(reason)}

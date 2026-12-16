@@ -78,6 +78,37 @@ defmodule ShipshitWeb.MapComponents do
     """
   end
 
+  attr :host, :string, required: true
+  attr :message, :string, required: true
+  attr :hint, :string, default: nil
+  attr :error, :string, default: nil
+
+  @doc "What to do when GitLab can't be read: paste a personal access token for the host."
+  def access_form(assigns) do
+    ~H"""
+    <form id="access-form" class="groupform" phx-submit="save_token" autocomplete="off">
+      <p class="banner" role="alert" id="no-access">No access to {@host}: {@message}</p>
+      <label>
+        Personal access token for {@host}
+        <input
+          type="password"
+          name="access[token]"
+          placeholder="glpat-…"
+          required
+          autocomplete="off"
+        />
+      </label>
+      <button class="chip" type="submit">Save token and retry</button>
+      <span :if={@hint} class="sub" id="token-hint">A token ending {@hint} is saved, and was refused.</span>
+      <span class="sub">
+        Create one in GitLab under Preferences, Access tokens, with the <code>read_api</code>
+        scope. It is kept for this host only, in a file only you can read.
+      </span>
+      <p :if={@error} class="banner" role="alert" id="error">{@error}</p>
+    </form>
+    """
+  end
+
   # ---- people
 
   attr :node, :map, required: true
