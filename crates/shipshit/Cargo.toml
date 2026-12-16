@@ -15,6 +15,12 @@ path = "src/lib.rs"
 name = "shipshit"
 path = "src/main.rs"
 
+# The release's backend and the shell, packed by `packaging/payload.sh` (its path in
+# `SHIPSHIT_PAYLOAD`), are embedded in the binary and unpacked on first run (ADR 0004). Only the
+# Linux release is built so; macOS keeps them inside the bundle.
+[features]
+embedded = []
+
 [lints]
 workspace = true
 
@@ -24,7 +30,9 @@ clap.workspace = true
 dirs.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+tempfile.workspace = true
 thiserror.workspace = true
 
-[dev-dependencies]
-tempfile.workspace = true
+[build-dependencies]
+# Hashes the embedded payload, so a rebuilt binary's backend gets a directory of its own.
+sha2.workspace = true
