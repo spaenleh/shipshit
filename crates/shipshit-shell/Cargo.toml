@@ -1,0 +1,29 @@
+[package]
+name = "shipshit-shell"
+description = "The Tauri shell of shipshit: opens the Window on the backend and stops it with the Window"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "shipshit_shell"
+path = "src/lib.rs"
+
+[[bin]]
+name = "shipshit-shell"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+tauri.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true

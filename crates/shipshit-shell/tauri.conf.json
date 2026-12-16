@@ -1,0 +1,13 @@
+{
+  "productName": "Shipshit",
+  "identifier": "io.github.spaenleh.shipshit",
+  "build": {},
+  "app": {
+    "windows": [],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.png"]
+  }
+}

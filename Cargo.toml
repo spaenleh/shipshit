@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+# A desktop app, not a crate for crates.io.
+publish = false
+
+[workspace.dependencies]
+anyhow = "1"
+tempfile = "3"
+thiserror = "2"
+# The shell's webview window (ADR 0001); only shipshit-shell may depend on it. No custom
+# protocols, bundled assets or IPC: the Window shows the backend's pages over loopback.
+tauri = { version = "2", default-features = false, features = ["wry", "x11"] }
+tauri-build = { version = "2", default-features = false }
+
+# CODING_STANDARDS.md, "Enforced by tooling". CI would deny every warning.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+
+[profile.release]
+codegen-units = 16
+incremental = true
