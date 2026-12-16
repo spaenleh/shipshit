@@ -19,6 +19,8 @@ defmodule ShipshitWeb.MapLive do
 
   @impl Phoenix.LiveView
   def mount(_params, _session, socket) do
+    if connected?(socket), do: ShipshitWeb.Endpoint.subscribe("group")
+
     {:ok,
      socket
      |> assign(
@@ -104,6 +106,9 @@ defmodule ShipshitWeb.MapLive do
     |> assign(refreshing?: true, error: nil, no_access: nil)
     |> start_async(:refresh, &Watching.refresh_group/0)
   end
+
+  @impl Phoenix.LiveView
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "group"}, socket), do: {:noreply, load(socket)}
 
   @impl Phoenix.LiveView
   def handle_async(:refresh, {:ok, {:ok, _group}}, socket),

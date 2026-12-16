@@ -7,6 +7,7 @@ test_state_dir = Path.join(System.tmp_dir!(), "shipshit-test-#{System.pid()}")
 config :shipshit,
   state_dir: test_state_dir,
   # Tests fetch the pages without a Window token; `window_token_test.exs` tests the guard.
+  serve_socket: false,
   window_guard: false,
   # Never a real GitLab: the fake, which tests program (test/support/fake_forge.ex).
   forge: Shipshit.Forge.Fake,

@@ -8,7 +8,8 @@ defmodule Shipshit.Watching.Group do
   use Ash.Resource,
     otp_app: :shipshit,
     domain: Shipshit.Watching,
-    data_layer: AshSqlite.DataLayer
+    data_layer: AshSqlite.DataLayer,
+    notifiers: [Ash.Notifier.PubSub]
 
   alias Shipshit.Watching.Changes.ForgetSnapshot
   alias Shipshit.Watching.Changes.ReplaceSnapshot
@@ -39,6 +40,14 @@ defmodule Shipshit.Watching.Group do
 
       change ReplaceSnapshot
     end
+  end
+
+  pub_sub do
+    module ShipshitWeb.Endpoint
+    prefix "group"
+    # Every open Window follows a change made elsewhere (the CLI's `refresh` or `watch`).
+    publish_all :create, [], event: "changed"
+    publish_all :update, [], event: "changed"
   end
 
   attributes do

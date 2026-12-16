@@ -172,6 +172,17 @@ defmodule ShipshitWeb.MapLiveTest do
     assert has_element?(view, "#move-#{mover} li", "backend !34")
   end
 
+  test "a refresh made elsewhere, as by the CLI, shows without a reload", %{conn: conn} do
+    group = watch_and_refresh()
+    {:ok, view, _html} = live(conn, ~p"/")
+    assert render(view) =~ "47 open"
+    Fake.put_group(group.group, Enum.take(group.merge_requests, 2))
+
+    {:ok, _} = Watching.refresh_group()
+
+    assert render(view) =~ "2 open"
+  end
+
   test "the header links to Settings", %{conn: conn} do
     watch_and_refresh()
     {:ok, view, _html} = live(conn, ~p"/")
