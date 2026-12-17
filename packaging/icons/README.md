@@ -1,8 +1,8 @@
 # Icons
 
-`original/shipshit_logo.png` is the artwork as it was supplied (2048x2048, with faint stray semi-transparent pixels around the square). It is kept untouched.
+`original/shipshit_v2_logo.png` is the artwork as it was supplied (2048x2048 RGBA: a dark rounded square with a dog, the transparent area around it holding at most 2/255 alpha). It is kept untouched.
 
-`shipshit.png` is the cleaned source: only the rounded square is kept (everything outside it fully transparent), trimmed and re-padded to 824 px inside a 1024 px canvas, the margin macOS icons have. Everything else is generated from it with ImageMagick and `iconutil`:
+`shipshit.png` is the cleaned source: the square's alpha is rebuilt as a clean mask (threshold at 50%, opened to drop specks, inset 3 px so no halo from the artwork's edge survives, blurred 0.8 px for an anti-aliased edge) and multiplied into the original alpha, so everything outside the rounded square is fully transparent. The square is then trimmed and re-padded to 824 px inside a 1024 px canvas, the margin macOS icons have. Everything else is generated from it with ImageMagick and `iconutil`:
 
 ```sh
 for s in 16 32 48 64 128 256 512; do magick shipshit.png -resize ${s}x${s} hicolor/${s}x${s}/apps/shipshit.png; done
