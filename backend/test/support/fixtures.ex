@@ -13,15 +13,15 @@ defmodule Shipshit.Fixtures do
   @spec json!(String.t()) :: map()
   def json!(name), do: @dir |> Path.join(name <> ".json") |> File.read!() |> Jason.decode!()
 
-  @doc "The Merge Requests of the invest group, and what each Base Branch holds."
-  @spec invest_group() :: %{
+  @doc "The Merge Requests of the shop group, and what each Base Branch holds."
+  @spec shop_group() :: %{
           group: String.t(),
           merge_requests: [MergeRequest.t()],
           held: map(),
           expected: map()
         }
-  def invest_group do
-    json = json!("invest_group")
+  def shop_group do
+    json = json!("shop_group")
 
     %{
       group: json["group"],

@@ -72,7 +72,7 @@ fn err(code: &str, message: &str) -> Value {
 }
 
 fn group() -> Value {
-    json!({"host": "git.example.test", "path": "team/invest", "refreshed_at": "2026-12-16T15:29:22Z"})
+    json!({"host": "git.example.test", "path": "team/shop", "refreshed_at": "2026-12-16T15:29:22Z"})
 }
 
 fn mr(id: &str, state: &str, ball: &[&str], mv: &str, unblocks: &[&str]) -> Value {
@@ -104,9 +104,7 @@ fn first_sends_first_and_prints_what_to_merge_first() {
     assert_eq!(app.request(), json!({"v": 1, "op": "first"}));
     assert!(output.status.success());
     let text = stdout(&output);
-    assert!(
-        text.starts_with("Merge these first in team/invest on git.example.test (data from 2026-12-16T15:29:22Z)\n")
-    );
+    assert!(text.starts_with("Merge these first in team/shop on git.example.test (data from 2026-12-16T15:29:22Z)\n"));
     assert!(text.contains("backend!34"));
     assert!(text.contains("ready to merge"));
     assert!(text.contains("ann: merge"));
@@ -137,7 +135,7 @@ fn json_prints_the_answer_itself_and_nothing_else() {
 
 #[test]
 fn a_group_never_refreshed_says_to_refresh() {
-    let never = json!({"host": "git.example.test", "path": "team/invest", "refreshed_at": null});
+    let never = json!({"host": "git.example.test", "path": "team/shop", "refreshed_at": null});
     let app = FakeApp::start(vec![ok(json!({"group": never, "merge_requests": []}))]);
 
     let output = app.run(&["first"]);
@@ -202,29 +200,29 @@ fn refresh_sends_refresh_and_says_what_is_watched() {
     let output = app.run(&["refresh"]);
 
     assert_eq!(app.request(), json!({"v": 1, "op": "refresh"}));
-    assert_eq!(stdout(&output), "Watching team/invest on git.example.test (data from 2026-12-16T15:29:22Z)\n");
+    assert_eq!(stdout(&output), "Watching team/shop on git.example.test (data from 2026-12-16T15:29:22Z)\n");
 }
 
 #[test]
 fn watch_chooses_the_group_and_then_refreshes_it() {
     let app = FakeApp::start(vec![
-        ok(json!({"host": "git.example.test", "path": "team/invest", "refreshed_at": null})),
+        ok(json!({"host": "git.example.test", "path": "team/shop", "refreshed_at": null})),
         ok(group()),
     ]);
 
-    let output = app.run(&["watch", "git.example.test", "team/invest"]);
+    let output = app.run(&["watch", "git.example.test", "team/shop"]);
 
-    assert_eq!(app.request(), json!({"v": 1, "op": "watch", "host": "git.example.test", "path": "team/invest"}));
+    assert_eq!(app.request(), json!({"v": 1, "op": "watch", "host": "git.example.test", "path": "team/shop"}));
     assert_eq!(app.request(), json!({"v": 1, "op": "refresh"}));
     assert!(stdout(&output).contains("data from 2026-12-16T15:29:22Z"));
 }
 
 #[test]
 fn watch_with_no_refresh_only_chooses() {
-    let never = json!({"host": "git.example.test", "path": "team/invest", "refreshed_at": null});
+    let never = json!({"host": "git.example.test", "path": "team/shop", "refreshed_at": null});
     let app = FakeApp::start(vec![ok(never)]);
 
-    let output = app.run(&["watch", "git.example.test", "team/invest", "--no-refresh"]);
+    let output = app.run(&["watch", "git.example.test", "team/shop", "--no-refresh"]);
 
     assert_eq!(app.request()["op"], "watch");
     assert!(output.status.success());

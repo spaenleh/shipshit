@@ -1,12 +1,12 @@
 defmodule Shipshit.DerivationTest do
-  # The rules of the prototype `mr_graph.py`, pinned against the map it drew for the invest group.
+  # The rules of the prototype `mr_graph.py`, pinned against the map it drew for the shop group.
   use ExUnit.Case, async: true
 
   alias Shipshit.Derivation
   alias Shipshit.Fixtures
 
   setup_all do
-    group = Fixtures.invest_group()
+    group = Fixtures.shop_group()
     snapshot = Derivation.derive(group.merge_requests, group.group, group.held)
 
     {:ok,
@@ -30,9 +30,9 @@ defmodule Shipshit.DerivationTest do
     assert snapshot.base_branches |> Enum.map(& &1.id) |> Enum.sort() ==
              [
                "backend:no-ticket/lane3-base",
-               "backend:no-ticket/lane3-base-evidence",
+               "backend:no-ticket/lane3-base-extra",
                "frontend:no-ticket/lane3-base",
-               "frontend:no-ticket/lane3-base-evidence"
+               "frontend:no-ticket/lane3-base-extra"
              ]
   end
 
@@ -63,6 +63,6 @@ defmodule Shipshit.DerivationTest do
       |> Enum.map(&{&1.id, length(&1.unblocks)})
 
     assert first ==
-             Enum.map(Fixtures.json!("invest_group")["expected"]["merge_first"], &List.to_tuple/1)
+             Enum.map(Fixtures.json!("shop_group")["expected"]["merge_first"], &List.to_tuple/1)
   end
 end

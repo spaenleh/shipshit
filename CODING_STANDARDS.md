@@ -1,6 +1,6 @@
 # Coding standards
 
-How code in this repo is written. Most of these rules describe what the code already does, and new code should match it. Tooling enforces some of them (see [Enforced by tooling](#enforced-by-tooling)); reviewers check the rest. They follow akshually's, which this app is modelled on.
+How code in this repo is written. Most of these rules describe what the code already does, and new code should match it. Tooling enforces some of them (see [Enforced by tooling](#enforced-by-tooling)); reviewers check the rest. They follow the conventions of the earlier Phoenix, Ash and Tauri app this one is modelled on.
 
 Read [`GLOSSARY.md`](GLOSSARY.md) and the ADRs in [`docs/adr/`](docs/adr/) first.
 
@@ -46,7 +46,7 @@ Shipshit is a Phoenix LiveView and Ash app in a Tauri shell ([ADR 0001](docs/adr
 ExUnit, through three seams. A test pins behaviour someone can observe.
 
 - **The domain's code interface** (`Shipshit.Watching`), over a real throwaway database and the fake Forge (`Shipshit.Forge.Fake`, fed from JSON fixtures). This is where the rules about Refresh are pinned.
-- **The pure rules**: derivation and layout, against `test/fixtures/invest_group.json` and `invest_layout.json`, the real group's map (people and titles made up) as the prototype computed it.
+- **The pure rules**: derivation and layout, against `test/fixtures/shop_group.json` and `shop_layout.json`, the real group's map (people and titles made up) as the prototype computed it.
 - **The adapter**, against a local server that answers with GitLab-shaped fixtures (`Shipshit.MockForgeServer`).
 - **LiveView tests** mount the page and assert on what it shows and what a click does. They stay thin.
 - **End-to-end tests** (`test/e2e`, tagged `:e2e`, run with `mix test --include e2e`) run the real `shipshit` binary against the backend: what an agent sees byte for byte, and the CLI launching the release. They build the binary and the release themselves, or use `SHIPSHIT_BIN` and `SHIPSHIT_RELEASE` when CI has built them. `backend/test/release_smoke.sh` is the same idea one level down: the built release, with no mix, as a process.

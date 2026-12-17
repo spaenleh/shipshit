@@ -2,5 +2,5 @@
  "id": 7,
  "path": "shop-backend",
  "default_branch": "develop",
- "web_url": "https://gitlab.example.test/team/invest/shop-backend"
+ "web_url": "https://gitlab.example.test/team/shop/shop-backend"
 }

@@ -1,6 +1,6 @@
 defmodule Shipshit.Mapping.LayoutTest do
-  # The layout of the invest group, against what the prototype's page script computed for the
-  # same Merge Requests (test/fixtures/invest_layout.json, from running that script on its data).
+  # The layout of the shop group, against what the prototype's page script computed for the
+  # same Merge Requests (test/fixtures/shop_layout.json, from running that script on its data).
   use ExUnit.Case, async: true
 
   alias Shipshit.Derivation
@@ -8,7 +8,7 @@ defmodule Shipshit.Mapping.LayoutTest do
   alias Shipshit.Mapping.Layout
 
   setup_all do
-    group = Fixtures.invest_group()
+    group = Fixtures.shop_group()
     snapshot = Derivation.derive(group.merge_requests, group.group, group.held)
     # The edges in the order the prototype found them: it depends on the order GitLab listed the
     # Merge Requests in, which a fixture sorted by number can't reproduce, and the layout uses it.
@@ -20,7 +20,7 @@ defmodule Shipshit.Mapping.LayoutTest do
     order = Map.new(Enum.with_index(group.expected["node_order"]))
     nodes = snapshot |> Derivation.nodes() |> Enum.sort_by(&order[&1.id])
     layout = Layout.build(nodes, edges)
-    {:ok, layout: layout, expected: Fixtures.json!("invest_layout")}
+    {:ok, layout: layout, expected: Fixtures.json!("shop_layout")}
   end
 
   test "puts every card where the prototype did", %{layout: layout, expected: expected} do

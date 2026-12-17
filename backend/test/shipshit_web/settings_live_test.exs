@@ -10,7 +10,7 @@ defmodule ShipshitWeb.SettingsLiveTest do
   setup do
     TokenStore.delete(@host)
     on_exit(fn -> TokenStore.delete(@host) end)
-    {:ok, _} = Watching.watch(@host, "team/invest")
+    {:ok, _} = Watching.watch(@host, "team/shop")
     :ok
   end
 
@@ -18,7 +18,7 @@ defmodule ShipshitWeb.SettingsLiveTest do
     {:ok, view, html} = live(conn, ~p"/settings")
 
     assert html =~ "Settings"
-    assert has_element?(view, ~s|#group-form input[name="group[path]"][value="team/invest"]|)
+    assert has_element?(view, ~s|#group-form input[name="group[path]"][value="team/shop"]|)
     assert has_element?(view, ~s|#back-to-map[href="/"]|)
   end
 
@@ -37,7 +37,7 @@ defmodule ShipshitWeb.SettingsLiveTest do
     view |> form("#group-form", group: %{host: @host, path: ""}) |> render_submit()
 
     assert has_element?(view, "#error", "path")
-    assert Watching.watched_group().path == "team/invest"
+    assert Watching.watched_group().path == "team/shop"
   end
 
   describe "the token" do

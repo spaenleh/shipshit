@@ -71,8 +71,8 @@ if [[ $platform == linux ]]; then
 fi
 
 # The same app answers the next calls: the group is chosen, and the map is empty but well formed.
-"$bin" watch git.example.test team/invest --no-refresh >"$work/watch.out" || fail "watch failed"
-grep -q "Watching team/invest on git.example.test" "$work/watch.out" || fail "watch said: $(cat "$work/watch.out")"
+"$bin" watch git.example.test team/shop --no-refresh >"$work/watch.out" || fail "watch failed"
+grep -q "Watching team/shop on git.example.test" "$work/watch.out" || fail "watch said: $(cat "$work/watch.out")"
 "$bin" map --json >"$work/map.json" || fail "map --json failed"
 grep -q '"dependencies": \[\]' "$work/map.json" || fail "map --json said: $(cat "$work/map.json")"
 guide=$("$bin" agent-help)

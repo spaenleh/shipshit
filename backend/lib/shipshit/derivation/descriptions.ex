@@ -18,7 +18,7 @@ defmodule Shipshit.Derivation.Descriptions do
 
   @typedoc """
   The patterns of one group, from the names of its repositories: `prefix` is what every
-  project's path starts with (`invest-`), `repos` their short names (`backend`).
+  project's path starts with (`shop-`), `repos` their short names (`backend`).
   """
   @type patterns :: %{ref: Regex.t(), sibling: Regex.t()}
 

@@ -1,6 +1,6 @@
 # Phoenix LiveView and Ash behind a Tauri shell
 
-Shipshit is a Phoenix LiveView app whose logic is an Ash domain on SQLite, shown in a Tauri window. It turns a Python prototype (`mr_graph.py` and its `template.html`) into an app, with the architecture of [akshually](https://github.com/jkoestinger/akshually), whose ADR 0005 chose it.
+Shipshit is a Phoenix LiveView app whose logic is an Ash domain on SQLite, shown in a Tauri window. It turns a Python prototype (`mr_graph.py` and its `template.html`) into an app, with the architecture of an earlier app of the same shape (Phoenix LiveView and Ash behind a Tauri shell).
 
 The prototype fetched through `glab api`, derived everything in one script and drew it with a page script. Here the Elixir backend fetches from GitLab's REST API itself, derives the Dependencies, States and layout in pure modules, and LiveView draws positioned cards and SVG paths. The `Shipshit.Watching` domain is the one entry point: the Group, its Snapshot and the Refresh that replaces it. The derivation and the layout are ports of the prototype and are pinned against the map it drew for a real group.
 
@@ -9,9 +9,9 @@ The Tauri shell (`crates/shipshit-shell`) starts the backend on a free loopback 
 ## Considered Options
 
 - **Keep the Python script and show its page in the Window**: no group setting in the app, no history to build on, and a Python install to ship.
-- **Rust (Rune) like akshually's first version**: the domain's rules (whose move it is, what a Refresh replaces) are the point, and Ash declares them in one place.
+- **Rust with an embedded scripting UI, as that earlier app first did**: the domain's rules (whose move it is, what a Refresh replaces) are the point, and Ash declares them in one place.
 - **A client-side page that fetches GitLab itself**: it would keep the token in the webview and every derivation rule in JavaScript.
-- **Tailwind and daisyUI like akshually**: the page keeps the prototype's own design tokens (light and dark) in one hand-written style sheet, so there is no CSS toolchain beyond esbuild.
+- **Tailwind and daisyUI, as that earlier app does**: the page keeps the prototype's own design tokens (light and dark) in one hand-written style sheet, so there is no CSS toolchain beyond esbuild.
 
 ## Consequences
 

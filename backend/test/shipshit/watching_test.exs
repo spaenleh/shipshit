@@ -8,7 +8,7 @@ defmodule Shipshit.WatchingTest do
   alias Shipshit.Watching
 
   setup do
-    group = Fixtures.invest_group()
+    group = Fixtures.shop_group()
     Fake.put_group(group.group, group.merge_requests, group.held)
     {:ok, group: group}
   end
@@ -20,14 +20,14 @@ defmodule Shipshit.WatchingTest do
     end
 
     test "a Group is host and path, tidied of the scheme and the slashes" do
-      {:ok, group} = Watching.watch(" https://git.example.test/ ", "/team/invest/")
+      {:ok, group} = Watching.watch(" https://git.example.test/ ", "/team/shop/")
 
-      assert {group.host, group.path} == {"git.example.test", "team/invest"}
+      assert {group.host, group.path} == {"git.example.test", "team/shop"}
       assert group.refreshed_at == nil
     end
 
     test "a Group needs a host and a path" do
-      assert {:error, error} = Watching.watch("", "team/invest")
+      assert {:error, error} = Watching.watch("", "team/shop")
       assert Exception.message(error) =~ "attribute host is required"
 
       assert {:error, error} = Watching.watch("git.example.test", " / ")

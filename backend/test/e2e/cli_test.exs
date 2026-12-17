@@ -24,7 +24,7 @@ defmodule Shipshit.E2E.CliTest do
     end
 
     defp watch_and_refresh do
-      group = Fixtures.invest_group()
+      group = Fixtures.shop_group()
       Fake.put_group(group.group, group.merge_requests, group.held)
       {:ok, _} = Watching.watch("git.example.test", group.group)
       {:ok, _} = Watching.refresh_group()
@@ -47,7 +47,7 @@ defmodule Shipshit.E2E.CliTest do
       {json, 0} = E2E.cli(["first", "--json"], env(dir))
 
       ids = for [id, _] <- group.expected["merge_first"], do: id
-      assert text =~ "Merge these first in team/invest on git.example.test (data from "
+      assert text =~ "Merge these first in team/shop on git.example.test (data from "
 
       assert text
              |> String.split("\n")
@@ -98,12 +98,12 @@ defmodule Shipshit.E2E.CliTest do
     end
 
     test "watch chooses a group and refreshes it", %{dir: dir} do
-      group = Fixtures.invest_group()
+      group = Fixtures.shop_group()
       Fake.put_group(group.group, group.merge_requests, group.held)
 
       {text, 0} = E2E.cli(["watch", "git.example.test", group.group], env(dir))
 
-      assert text =~ "Watching team/invest on git.example.test (data from "
+      assert text =~ "Watching team/shop on git.example.test (data from "
       assert Watching.watched_group().refreshed_at
     end
 
@@ -142,7 +142,7 @@ defmodule Shipshit.E2E.CliTest do
 
       assert File.exists?(Path.join(dir, "shipshit.sock"))
 
-      {watched, 0} = E2E.cli(["watch", "git.example.test", "team/invest", "--no-refresh"], env)
+      {watched, 0} = E2E.cli(["watch", "git.example.test", "team/shop", "--no-refresh"], env)
       assert watched =~ "not refreshed yet"
 
       {map, 0} = E2E.cli(["map"], env)

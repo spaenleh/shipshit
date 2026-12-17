@@ -1,6 +1,6 @@
 # Shipshit updates itself, and only the app checks for updates
 
-Shipshit installs into locations the user can always write to, with no sudo: `~/.local/bin` (plus the launcher entry) on Linux, and `~/Applications/Shipshit.app` with a `~/.local/bin` symlink on macOS. It replaces its own install in place, from the app's update notice or from `shipshit update`, after checking the release's `SHA256SUMS`. A one-line install script that only re-installs would barely beat downloading by hand, and an update that needs sudo couldn't run from the app. This is akshually's decision (its ADR 0003), ported.
+Shipshit installs into locations the user can always write to, with no sudo: `~/.local/bin` (plus the launcher entry) on Linux, and `~/Applications/Shipshit.app` with a `~/.local/bin` symlink on macOS. It replaces its own install in place, from the app's update notice or from `shipshit update`, after checking the release's `SHA256SUMS`. A one-line install script that only re-installs would barely beat downloading by hand, and an update that needs sudo couldn't run from the app. This is that earlier app's decision, ported.
 
 Only the app checks for a newer release, at launch and then daily, and only it shows a notice (Update, then Restart). The CLI calls agents make never touch the network for this and never print a hint: agents parse their output, so a check there would add latency and noise for a reader who can't act on it. The check can be turned off with `check_for_updates = false` in `config.toml` in the state directory.
 

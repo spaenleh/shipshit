@@ -2,7 +2,7 @@
 
 An agent that wants to know what blocks what calls `shipshit map`, `first`, `moves`, `show`, `refresh` or `watch`. The call opens the app, or reuses the instance already running, and returns at once with what the backend answered. The app outlives each call, so the human's Window and the agent's questions share one backend, one database and one snapshot: when the agent refreshes, the Window shows the new data.
 
-That needs a single app instance and a local channel between short-lived CLI processes and it. It is akshually's design (its ADR 0002) without the blocking `review` call, since nothing here waits for the human.
+That needs a single app instance and a local channel between short-lived CLI processes and it. It follows that earlier app's design without the blocking `review` call, since nothing here waits for the human.
 
 - **One Rust binary, `shipshit`.** With no arguments it opens the app. With a subcommand it is a client: one connection to a Unix socket in the runtime directory per request, one JSON line out and one back (`{"v":1,"op":"first"}` and `{"v":1,"ok":{...}}`). A CLI call is fast because it starts no BEAM: it starts the backend only when none answers.
 - **The backend serves the socket.** `Shipshit.Socket` calls the `Shipshit.Watching` domain's code interface and `Shipshit.Mapping.Report` shapes the answer. The socket never touches the repo. Its protocol is versioned, so a CLI and a running app of another version tell each other apart.

@@ -1,0 +1,2857 @@
+{
+ "group": "team/shop",
+ "generated": "2026-12-16T15:01:30+00:00",
+ "merge_requests": [
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 3,
+   "title": "Change backend !3 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/3",
+   "draft": false,
+   "author": {
+    "username": "renovatebot",
+    "name": "Renovate Bot"
+   },
+   "assignees": [],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "renovate/npm-glob-vulnerability",
+   "target_branch": "develop",
+   "created_at": "2026-12-03T00:08:01.106Z",
+   "updated_at": "2026-12-15T00:08:49.934Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 8,
+   "title": "Change backend !8 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/8",
+   "draft": false,
+   "author": {
+    "username": "renovatebot",
+    "name": "Renovate Bot"
+   },
+   "assignees": [],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "renovate/coverage-7.x",
+   "target_branch": "develop",
+   "created_at": "2026-12-07T00:08:24.600Z",
+   "updated_at": "2026-12-15T00:09:08.802Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 23,
+   "title": "Change backend !23 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/23",
+   "draft": false,
+   "author": {
+    "username": "renovatebot",
+    "name": "Renovate Bot"
+   },
+   "assignees": [],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "renovate/pypi-django-vulnerability",
+   "target_branch": "develop",
+   "created_at": "2026-12-14T00:09:10.759Z",
+   "updated_at": "2026-12-16T00:08:31.338Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 30,
+   "title": "Change backend !30 [CU-7fkq2n9000b]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/30",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n9000b-id-check-fields",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T09:13:57.753Z",
+   "updated_at": "2026-12-16T07:51:42.886Z",
+   "conflicts": true,
+   "merge_status": "conflict",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 34,
+   "title": "Change backend !34 [CU-7fkq2n90004]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/34",
+   "draft": false,
+   "author": {
+    "username": "user02",
+    "name": "User 02"
+   },
+   "assignees": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90004-audit-log",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T13:24:02.947Z",
+   "updated_at": "2026-12-16T14:42:22.958Z",
+   "conflicts": false,
+   "merge_status": "ci_still_running",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 11,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 35,
+   "title": "Change backend !35 [CU-7fkq2n90005]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/35",
+   "draft": false,
+   "author": {
+    "username": "user02",
+    "name": "User 02"
+   },
+   "assignees": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90005-roles",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T14:48:19.445Z",
+   "updated_at": "2026-12-16T14:49:45.907Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 4,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 36,
+   "title": "Change backend !36 [CU-7fkq2n90006]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/36",
+   "draft": false,
+   "author": {
+    "username": "user03",
+    "name": "User 03"
+   },
+   "assignees": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90006-order-tables",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T15:10:39.238Z",
+   "updated_at": "2026-12-16T14:16:44.228Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 7,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 37,
+   "title": "Change backend !37 [CU-7fkq2n90006]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/37",
+   "draft": false,
+   "author": {
+    "username": "user03",
+    "name": "User 03"
+   },
+   "assignees": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90006-order-amount-and-draft",
+   "target_branch": "feature/CU-7fkq2n90006-order-tables",
+   "created_at": "2026-12-15T15:20:17.961Z",
+   "updated_at": "2026-12-16T14:32:57.341Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 6,
+   "description": "Stacked on !36 (part 1, the tables).\nIt also carries the three commits of !34 (the audit log), merged in because part 7 needs them; they drop out of this diff once !34 is on develop.\nThe one failure, a flaky login test, depends on the runner's hostname and passes in CI (pipeline of !36).\nRelated: backend !35"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 39,
+   "title": "Change backend !39 [CU-7fkq2n90007]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/39",
+   "draft": false,
+   "author": {
+    "username": "user02",
+    "name": "User 02"
+   },
+   "assignees": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90007_language-settings",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T16:15:27.888Z",
+   "updated_at": "2026-12-16T14:28:59.038Z",
+   "conflicts": true,
+   "merge_status": "conflict",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 2,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 40,
+   "title": "Change backend !40 [CU-7fkq2n90003]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/40",
+   "draft": false,
+   "author": {
+    "username": "user04",
+    "name": "User 04"
+   },
+   "assignees": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90003-3-save-form",
+   "target_branch": "feature/CU-7fkq2n90006-order-amount-and-draft",
+   "created_at": "2026-12-16T08:07:09.897Z",
+   "updated_at": "2026-12-16T08:55:02.200Z",
+   "conflicts": true,
+   "merge_status": "conflict",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Stacked on !37 (part 6.1); it also carries the four part 1 commits of !28 until that MR is on develop.\nRelated: backend !36"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 41,
+   "title": "Change backend !41 [CU-7fkq2n90011]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/41",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90011-staff-role",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T08:14:54.936Z",
+   "updated_at": "2026-12-16T14:57:24.983Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 1,
+   "description": "Related: backend !30\nRelated: backend !42\nRelated: backend !43\nRelated: backend !34\nRelated: backend !39\nRelated: backend !35"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 42,
+   "title": "Change backend !42 [CU-7fkq2n90001]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/42",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90001-file-store",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T08:19:03.614Z",
+   "updated_at": "2026-12-16T14:42:54.017Z",
+   "conflicts": true,
+   "merge_status": "conflict",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 3,
+   "description": "Related: backend !41\nRelated: backend !30\nRelated: backend !34\nRelated: backend !39\nRelated: backend !37\nRelated: backend !40"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 43,
+   "title": "Change backend !43 [CU-7fkq2n9000a]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/43",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n9000a-customer-list",
+   "target_branch": "feature/CU-7fkq2n90011-staff-role",
+   "created_at": "2026-12-16T09:20:17.331Z",
+   "updated_at": "2026-12-16T14:59:12.444Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 1,
+   "description": "Stacked on !41 (part 7.1) and merges after it.\nRelated: backend !42\nRelated: backend !30\nRelated: backend !34\nRelated: backend !39"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 44,
+   "title": "Change backend !44 [CU-7fkq2n9000f]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/44",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n9000f-access-link",
+   "target_branch": "no-ticket/lane3-base",
+   "created_at": "2026-12-16T11:15:38.367Z",
+   "updated_at": "2026-12-16T14:34:29.721Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 1,
+   "description": "This part needs the order tables of !36.\nRelated: backend !30\nRelated: backend !37\nRelated: backend !40\nRelated: backend !41\nRelated: backend !42\nRelated: backend !43\nRelated: backend !50"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 45,
+   "title": "Change backend !45 [CU-7fkq2n90012]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/45",
+   "draft": false,
+   "author": {
+    "username": "user04",
+    "name": "User 04"
+   },
+   "assignees": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90012-history-reconciliation",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T11:24:08.489Z",
+   "updated_at": "2026-12-16T14:50:32.128Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 2,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 46,
+   "title": "Change backend !46 [CU-7fkq2n90009]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/46",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90009-profile-file-list",
+   "target_branch": "no-ticket/lane3-base",
+   "created_at": "2026-12-16T11:27:27.534Z",
+   "updated_at": "2026-12-16T14:21:59.816Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 3,
+   "description": "- Not mergeable before the open MRs it builds on: !42 (file store), !41 and !43 (staff role, used in the tests), !36, !37 and !40 (orders and the visibility module).\nRelated: backend !30\nRelated: backend !34"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 48,
+   "title": "Change backend !48 [CU-7fkq2n90017]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/48",
+   "draft": false,
+   "author": {
+    "username": "user04",
+    "name": "User 04"
+   },
+   "assignees": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90017-rate-calculation",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T11:29:54.602Z",
+   "updated_at": "2026-12-16T14:27:05.476Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 49,
+   "title": "Change backend !49 [CU-7fkq2n9000e]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/49",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n9000e-attachment-upload",
+   "target_branch": "no-ticket/lane3-base",
+   "created_at": "2026-12-16T11:35:26.601Z",
+   "updated_at": "2026-12-16T13:40:53.078Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Not mergeable before !30, !36, !37, !40, !41, !42 and !43."
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 50,
+   "title": "Change backend !50 [CU-7fkq2n9000c]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/50",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n9000c-staff-order-form",
+   "target_branch": "no-ticket/lane3-base",
+   "created_at": "2026-12-16T11:35:35.856Z",
+   "updated_at": "2026-12-16T14:33:26.793Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 1,
+   "description": "The target no-ticket/lane3-base is a throwaway branch that holds the open MRs this slice builds on: !36 and !37 (part 6.1), !40 (part 6.2), !41 (part 7.1), !43 (part 7.2)."
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 51,
+   "title": "Draft: Change backend !51 [CU-7fkq2n90013]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/51",
+   "draft": true,
+   "author": {
+    "username": "user04",
+    "name": "User 04"
+   },
+   "assignees": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90013-acceptance-billing-info",
+   "target_branch": "feature/CU-7fkq2n90006-order-amount-and-draft",
+   "created_at": "2026-12-16T11:36:46.533Z",
+   "updated_at": "2026-12-16T11:36:49.860Z",
+   "conflicts": true,
+   "merge_status": "draft_status",
+   "pipeline": "failed",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Stacked on !37 (part 6.1, order amount and draft), which is stacked on !36: review and merge those first.\nRelated: backend !40"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 52,
+   "title": "Change backend !52 [CU-7fkq2n90018]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/52",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90018-clean-up-stored-files",
+   "target_branch": "feature/CU-7fkq2n90001-file-store",
+   "created_at": "2026-12-16T12:26:46.189Z",
+   "updated_at": "2026-12-16T14:36:08.261Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 4,
+   "description": "Merges after !42, whose branch it targets.\nRelated: backend !49"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 53,
+   "title": "Draft: Change backend !53 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/53",
+   "draft": true,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "no-ticket/sentry-data",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T12:36:58.238Z",
+   "updated_at": "2026-12-16T14:31:16.798Z",
+   "conflicts": false,
+   "merge_status": "draft_status",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 54,
+   "title": "Change backend !54 [CU-7fkq2n9000d]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/54",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n9000d-admin-upload",
+   "target_branch": "feature/CU-7fkq2n90009-profile-file-list",
+   "created_at": "2026-12-16T12:40:52.611Z",
+   "updated_at": "2026-12-16T14:34:42.064Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 6,
+   "description": "- Not mergeable before the open MRs it builds on: !46 (customer target; this MR targets its branch), !42 (file store), !41 and !43 (staff role), !36, !37 and !40 (orders).\nRelated: backend !30\nRelated: backend !49\nRelated: backend !35"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 55,
+   "title": "Draft: Change backend !55 [CU-7fkq2n90010]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/55",
+   "draft": true,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90010-attachment-rules",
+   "target_branch": "feature/CU-7fkq2n9000e-attachment-upload",
+   "created_at": "2026-12-16T12:44:17.171Z",
+   "updated_at": "2026-12-16T14:32:09.519Z",
+   "conflicts": false,
+   "merge_status": "draft_status",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Not mergeable before !49 (part 4.2), which itself waits on !30, !36, !37, !40, !41, !42 and !43."
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 56,
+   "title": "Draft: Change backend !56 [CU-7fkq2n90015]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/56",
+   "draft": true,
+   "author": {
+    "username": "user04",
+    "name": "User 04"
+   },
+   "assignees": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90015-billing-receipt",
+   "target_branch": "feature/CU-7fkq2n90013-acceptance-billing-info",
+   "created_at": "2026-12-16T13:37:07.671Z",
+   "updated_at": "2026-12-16T13:37:10.766Z",
+   "conflicts": false,
+   "merge_status": "draft_status",
+   "pipeline": "failed",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Stacked on !51 (part 9.1)."
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 57,
+   "title": "Change backend !57 [CU-7fkq2n90016]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/57",
+   "draft": false,
+   "author": {
+    "username": "user04",
+    "name": "User 04"
+   },
+   "assignees": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90016-takeover-of-existing-items",
+   "target_branch": "feature/CU-7fkq2n90012-history-reconciliation",
+   "created_at": "2026-12-16T13:55:48.607Z",
+   "updated_at": "2026-12-16T13:56:57.482Z",
+   "conflicts": true,
+   "merge_status": "conflict",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Stacked on !45 (part 10.2).\nRelated: backend !48"
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 58,
+   "title": "Draft: Change backend !58 [CU-7fkq2n90013]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/58",
+   "draft": true,
+   "author": {
+    "username": "user04",
+    "name": "User 04"
+   },
+   "assignees": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90013-4-billing-info",
+   "target_branch": "feature/CU-7fkq2n90015-billing-receipt",
+   "created_at": "2026-12-16T14:12:29.366Z",
+   "updated_at": "2026-12-16T14:12:39.260Z",
+   "conflicts": false,
+   "merge_status": "draft_status",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Stacked on !56 (part 9.2), so that the rest is covered too."
+  },
+  {
+   "project_id": 1,
+   "repo": "shop-backend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-backend",
+   "iid": 59,
+   "title": "Draft: Change backend !59 [CU-7fkq2n9000c]",
+   "url": "https://gitlab.example.test/team/shop/shop-backend/-/merge_requests/59",
+   "draft": true,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n9000c-staff-attachment-details",
+   "target_branch": "no-ticket/lane3-base-extra",
+   "created_at": "2026-12-16T14:54:42.206Z",
+   "updated_at": "2026-12-16T14:54:49.755Z",
+   "conflicts": false,
+   "merge_status": "draft_status",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Stacked on !50 and !55, not mergeable yet."
+  },
+  {
+   "project_id": 3,
+   "repo": "shop-deployment",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-deployment",
+   "iid": 2,
+   "title": "Change deployment !2 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-deployment/-/merge_requests/2",
+   "draft": false,
+   "author": {
+    "username": "renovatebot",
+    "name": "Renovate Bot"
+   },
+   "assignees": [],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "renovate/ghcr.io-google-cadvisor-0.x",
+   "target_branch": "develop",
+   "created_at": "2026-12-03T00:06:54.422Z",
+   "updated_at": "2026-12-15T00:06:16.779Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 3,
+   "repo": "shop-deployment",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-deployment",
+   "iid": 3,
+   "title": "Change deployment !3 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-deployment/-/merge_requests/3",
+   "draft": false,
+   "author": {
+    "username": "renovatebot",
+    "name": "Renovate Bot"
+   },
+   "assignees": [],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "renovate/prom-node-exporter-1.x",
+   "target_branch": "develop",
+   "created_at": "2026-12-03T00:06:58.848Z",
+   "updated_at": "2026-12-15T00:06:21.987Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 3,
+   "repo": "shop-deployment",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-deployment",
+   "iid": 13,
+   "title": "Change deployment !13 [CU-7fkq2n90008]",
+   "url": "https://gitlab.example.test/team/shop/shop-deployment/-/merge_requests/13",
+   "draft": false,
+   "author": {
+    "username": "user03",
+    "name": "User 03"
+   },
+   "assignees": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90008-help-page-and-faq",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T19:16:10.040Z",
+   "updated_at": "2026-12-16T14:12:28.391Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 3,
+   "title": "Change frontend !3 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/3",
+   "draft": false,
+   "author": {
+    "username": "renovatebot",
+    "name": "Renovate Bot"
+   },
+   "assignees": [],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "renovate/nginx-1.x",
+   "target_branch": "develop",
+   "created_at": "2026-12-03T00:06:51.577Z",
+   "updated_at": "2026-12-15T00:07:16.464Z",
+   "conflicts": false,
+   "merge_status": "unchecked",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 4,
+   "title": "Change frontend !4 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/4",
+   "draft": false,
+   "author": {
+    "username": "renovatebot",
+    "name": "Renovate Bot"
+   },
+   "assignees": [],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "renovate/pnpm-11.x",
+   "target_branch": "develop",
+   "created_at": "2026-12-03T00:07:31.612Z",
+   "updated_at": "2026-12-16T00:07:46.727Z",
+   "conflicts": false,
+   "merge_status": "unchecked",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 24,
+   "title": "Change frontend !24 [CU-7fkq2n9000b]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/24",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n9000b-id-check-status",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T09:14:05.099Z",
+   "updated_at": "2026-12-16T07:48:42.920Z",
+   "conflicts": false,
+   "merge_status": "unchecked",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 28,
+   "title": "Change frontend !28 [CU-7fkq2n90007]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/28",
+   "draft": false,
+   "author": {
+    "username": "user02",
+    "name": "User 02"
+   },
+   "assignees": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90007_language-settings",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T16:15:29.250Z",
+   "updated_at": "2026-12-16T09:06:54.634Z",
+   "conflicts": false,
+   "merge_status": "unchecked",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 2,
+   "description": "Needs the backend MR of the same branch name."
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 29,
+   "title": "Change frontend !29 [CU-7fkq2n90008]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/29",
+   "draft": false,
+   "author": {
+    "username": "user03",
+    "name": "User 03"
+   },
+   "assignees": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90008-help-page-and-faq",
+   "target_branch": "develop",
+   "created_at": "2026-12-15T19:16:08.169Z",
+   "updated_at": "2026-12-16T14:12:14.942Z",
+   "conflicts": false,
+   "merge_status": "unchecked",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Related: deployment !13"
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 30,
+   "title": "Change frontend !30 [CU-7fkq2n90011]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/30",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n90011-staff-role",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T08:14:57.981Z",
+   "updated_at": "2026-12-16T14:53:35.315Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 1,
+   "description": ""
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 31,
+   "title": "Change frontend !31 [CU-7fkq2n9000a]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/31",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n9000a-customer-list",
+   "target_branch": "feature/CU-7fkq2n90011-staff-role",
+   "created_at": "2026-12-16T09:20:19.954Z",
+   "updated_at": "2026-12-16T14:55:11.805Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "pending",
+   "threads_open": false,
+   "notes": 1,
+   "description": "Stacked on !30 (part 7.1) and merges after it."
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 32,
+   "title": "Change frontend !32 [CU-7fkq2n90009]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/32",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90009-profile-file-list",
+   "target_branch": "no-ticket/lane3-base",
+   "created_at": "2026-12-16T11:27:30.687Z",
+   "updated_at": "2026-12-16T14:25:46.964Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": "- Not mergeable before the open MRs it builds on: !24 (the profile section next to it), !27 (the date format) and the backend MR of the same branch name.\nRelated: frontend !30\nRelated: frontend !31"
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 33,
+   "title": "Draft: Change frontend !33 [CU-7fkq2n9000e]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/33",
+   "draft": true,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n9000e-attachment-upload",
+   "target_branch": "no-ticket/lane3-base",
+   "created_at": "2026-12-16T11:35:28.178Z",
+   "updated_at": "2026-12-16T13:27:14.180Z",
+   "conflicts": false,
+   "merge_status": "draft_status",
+   "pipeline": "failed",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Not mergeable before !24, !27, !30 and !31, nor before the backend MR."
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 34,
+   "title": "Change frontend !34 [CU-7fkq2n9000c]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/34",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "approved_by": [
+    {
+     "username": "user03",
+     "name": "User 03"
+    }
+   ],
+   "source_branch": "feature/CU-7fkq2n9000c-staff-order-form",
+   "target_branch": "no-ticket/lane3-base",
+   "created_at": "2026-12-16T11:35:37.292Z",
+   "updated_at": "2026-12-16T14:33:36.069Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 1,
+   "description": "The target no-ticket/lane3-base is a throwaway branch that holds the open MRs this slice builds on: !27 (part 6.1), !30 (part 7.1), !31 (part 7.2).\nIt also needs the backend MR."
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 35,
+   "title": "Change frontend !35 [CU-7fkq2n90014]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/35",
+   "draft": false,
+   "author": {
+    "username": "user04",
+    "name": "User 04"
+   },
+   "assignees": [
+    {
+     "username": "user04",
+     "name": "User 04"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90014-my-orders",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T11:53:27.360Z",
+   "updated_at": "2026-12-16T11:54:11.897Z",
+   "conflicts": true,
+   "merge_status": "conflict",
+   "pipeline": "failed",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 36,
+   "title": "Draft: Change frontend !36 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/36",
+   "draft": true,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "no-ticket/sentry-data",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T12:37:02.382Z",
+   "updated_at": "2026-12-16T14:31:22.104Z",
+   "conflicts": false,
+   "merge_status": "unchecked",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 37,
+   "title": "Change frontend !37 [CU-7fkq2n90010]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/37",
+   "draft": false,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [
+    {
+     "username": "user02",
+     "name": "User 02"
+    }
+   ],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n90010-attachment-rules",
+   "target_branch": "feature/CU-7fkq2n9000e-attachment-upload",
+   "created_at": "2026-12-16T12:44:18.939Z",
+   "updated_at": "2026-12-16T14:25:34.781Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": "success",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Not mergeable before !33 (part 4.2), which itself waits on !24, !27, !30 and !31, nor before the backend MR."
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 38,
+   "title": "Draft: Change frontend !38 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/38",
+   "draft": true,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "no-ticket/vitest-hook-timeout",
+   "target_branch": "develop",
+   "created_at": "2026-12-16T13:26:50.405Z",
+   "updated_at": "2026-12-16T13:26:54.294Z",
+   "conflicts": false,
+   "merge_status": "draft_status",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Related: frontend !32\nRelated: frontend !33\nRelated: frontend !34"
+  },
+  {
+   "project_id": 2,
+   "repo": "shop-frontend",
+   "default_branch": "develop",
+   "project_url": "https://gitlab.example.test/team/shop/shop-frontend",
+   "iid": 39,
+   "title": "Draft: Change frontend !39 [CU-7fkq2n9000c]",
+   "url": "https://gitlab.example.test/team/shop/shop-frontend/-/merge_requests/39",
+   "draft": true,
+   "author": {
+    "username": "user01",
+    "name": "User 01"
+   },
+   "assignees": [
+    {
+     "username": "user01",
+     "name": "User 01"
+    }
+   ],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "feature/CU-7fkq2n9000c-staff-attachment-details",
+   "target_branch": "no-ticket/lane3-base-extra",
+   "created_at": "2026-12-16T14:54:44.948Z",
+   "updated_at": "2026-12-16T14:54:53.844Z",
+   "conflicts": false,
+   "merge_status": "draft_status",
+   "pipeline": "running",
+   "threads_open": false,
+   "notes": 0,
+   "description": "Stacked on !34 and !37, not mergeable yet."
+  },
+  {
+   "project_id": 4,
+   "repo": "shop-infrastructure",
+   "default_branch": "main",
+   "project_url": "https://gitlab.example.test/team/shop/shop-infrastructure",
+   "iid": 1,
+   "title": "Change infrastructure !1 [no-ticket]",
+   "url": "https://gitlab.example.test/team/shop/shop-infrastructure/-/merge_requests/1",
+   "draft": false,
+   "author": {
+    "username": "renovatebot",
+    "name": "Renovate Bot"
+   },
+   "assignees": [],
+   "reviewers": [],
+   "approved_by": [],
+   "source_branch": "renovate/configure",
+   "target_branch": "main",
+   "created_at": "2026-12-03T00:06:12.828Z",
+   "updated_at": "2026-12-15T00:06:31.781Z",
+   "conflicts": false,
+   "merge_status": "mergeable",
+   "pipeline": null,
+   "threads_open": false,
+   "notes": 0,
+   "description": ""
+  }
+ ],
+ "held": {
+  "1|no-ticket/lane3-base-extra": [
+   28,
+   30,
+   34,
+   36,
+   37,
+   40,
+   41,
+   42,
+   43
+  ],
+  "1|no-ticket/lane3-base": [
+   28,
+   30,
+   34,
+   36,
+   37,
+   40,
+   41,
+   42,
+   43
+  ],
+  "2|no-ticket/lane3-base-extra": [
+   24,
+   27,
+   30,
+   31
+  ],
+  "2|no-ticket/lane3-base": [
+   24,
+   27,
+   30,
+   31
+  ]
+ },
+ "expected": {
+  "nodes": {
+   "backend:no-ticket/lane3-base-extra": {
+    "unblocks": [
+     "backend!59",
+     "frontend!34",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43"
+    ]
+   },
+   "backend:no-ticket/lane3-base": {
+    "unblocks": [
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!54",
+     "backend!55",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43"
+    ]
+   },
+   "backend!3": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [],
+    "move": "review and merge"
+   },
+   "backend!8": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [],
+    "move": "review and merge"
+   },
+   "backend!23": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [],
+    "move": "review and merge"
+   },
+   "backend!30": {
+    "unblocks": [
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!54",
+     "backend!55",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [],
+    "state": "conflict",
+    "ball": [
+     "user01"
+    ],
+    "move": "resolve the conflicts"
+   },
+   "backend!34": {
+    "unblocks": [
+     "backend!37",
+     "backend!40",
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!51",
+     "backend!54",
+     "backend!55",
+     "backend!56",
+     "backend!58",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [],
+    "state": "ready",
+    "ball": [
+     "user02"
+    ],
+    "move": "merge"
+   },
+   "backend!35": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "ready",
+    "ball": [
+     "user02"
+    ],
+    "move": "merge"
+   },
+   "backend!36": {
+    "unblocks": [
+     "backend!37",
+     "backend!40",
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!51",
+     "backend!54",
+     "backend!55",
+     "backend!56",
+     "backend!58",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [],
+    "state": "ready",
+    "ball": [
+     "user03"
+    ],
+    "move": "merge"
+   },
+   "backend!37": {
+    "unblocks": [
+     "backend!40",
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!51",
+     "backend!54",
+     "backend!55",
+     "backend!56",
+     "backend!58",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!34",
+     "backend!36"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "backend!39": {
+    "unblocks": [
+     "frontend!28"
+    ],
+    "waits_for": [],
+    "state": "conflict",
+    "ball": [
+     "user02"
+    ],
+    "move": "resolve the conflicts"
+   },
+   "backend!40": {
+    "unblocks": [
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!54",
+     "backend!55",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!34",
+     "backend!36",
+     "backend!37"
+    ],
+    "state": "conflict",
+    "ball": [
+     "user04"
+    ],
+    "move": "resolve the conflicts"
+   },
+   "backend!41": {
+    "unblocks": [
+     "backend!43",
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!54",
+     "backend!55",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [],
+    "state": "ready",
+    "ball": [
+     "user01"
+    ],
+    "move": "merge"
+   },
+   "backend!42": {
+    "unblocks": [
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!52",
+     "backend!54",
+     "backend!55",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [],
+    "state": "conflict",
+    "ball": [
+     "user01"
+    ],
+    "move": "resolve the conflicts"
+   },
+   "backend!43": {
+    "unblocks": [
+     "backend!44",
+     "backend!46",
+     "backend!49",
+     "backend!50",
+     "backend!54",
+     "backend!55",
+     "backend!59",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!41"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "backend!44": {
+    "unblocks": [],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "backend!45": {
+    "unblocks": [
+     "backend!57"
+    ],
+    "waits_for": [],
+    "state": "ready",
+    "ball": [
+     "user04"
+    ],
+    "move": "merge"
+   },
+   "backend!46": {
+    "unblocks": [
+     "backend!54",
+     "frontend!32"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "backend!48": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "ready",
+    "ball": [
+     "user04"
+    ],
+    "move": "merge"
+   },
+   "backend!49": {
+    "unblocks": [
+     "backend!55",
+     "backend!59",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43"
+    ],
+    "state": "review",
+    "ball": [
+     "user02"
+    ],
+    "move": "review"
+   },
+   "backend!50": {
+    "unblocks": [
+     "backend!59",
+     "frontend!34",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "backend!51": {
+    "unblocks": [
+     "backend!56",
+     "backend!58"
+    ],
+    "waits_for": [
+     "backend!34",
+     "backend!36",
+     "backend!37"
+    ],
+    "state": "draft",
+    "ball": [
+     "user04"
+    ],
+    "move": "finish the draft"
+   },
+   "backend!52": {
+    "unblocks": [],
+    "waits_for": [
+     "backend!42"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "backend!53": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "draft",
+    "ball": [
+     "user01"
+    ],
+    "move": "finish the draft"
+   },
+   "backend!54": {
+    "unblocks": [],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43",
+     "backend!46"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "backend!55": {
+    "unblocks": [
+     "backend!59",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43",
+     "backend!49"
+    ],
+    "state": "draft",
+    "ball": [
+     "user01"
+    ],
+    "move": "finish the draft"
+   },
+   "backend!56": {
+    "unblocks": [
+     "backend!58"
+    ],
+    "waits_for": [
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!51"
+    ],
+    "state": "draft",
+    "ball": [
+     "user04"
+    ],
+    "move": "finish the draft"
+   },
+   "backend!57": {
+    "unblocks": [],
+    "waits_for": [
+     "backend!45"
+    ],
+    "state": "conflict",
+    "ball": [
+     "user04"
+    ],
+    "move": "resolve the conflicts"
+   },
+   "backend!58": {
+    "unblocks": [],
+    "waits_for": [
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!51",
+     "backend!56"
+    ],
+    "state": "draft",
+    "ball": [
+     "user04"
+    ],
+    "move": "finish the draft"
+   },
+   "backend!59": {
+    "unblocks": [
+     "frontend!34",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43",
+     "backend!49",
+     "backend!50",
+     "backend!55"
+    ],
+    "state": "draft",
+    "ball": [
+     "user01"
+    ],
+    "move": "finish the draft"
+   },
+   "deployment!2": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [],
+    "move": "review and merge"
+   },
+   "deployment!3": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [],
+    "move": "review and merge"
+   },
+   "deployment!13": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [
+     "user01"
+    ],
+    "move": "review"
+   },
+   "frontend:no-ticket/lane3-base-extra": {
+    "unblocks": [
+     "frontend!39"
+    ],
+    "waits_for": [
+     "frontend!24",
+     "frontend!30",
+     "frontend!31"
+    ]
+   },
+   "frontend:no-ticket/lane3-base": {
+    "unblocks": [
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "frontend!24",
+     "frontend!30",
+     "frontend!31"
+    ]
+   },
+   "frontend!3": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [],
+    "move": "review and merge"
+   },
+   "frontend!4": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [],
+    "move": "review and merge"
+   },
+   "frontend!24": {
+    "unblocks": [
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [],
+    "state": "review",
+    "ball": [
+     "user02"
+    ],
+    "move": "review"
+   },
+   "frontend!28": {
+    "unblocks": [],
+    "waits_for": [
+     "backend!39"
+    ],
+    "state": "review",
+    "ball": [
+     "user01"
+    ],
+    "move": "review"
+   },
+   "frontend!29": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [
+     "user01"
+    ],
+    "move": "review"
+   },
+   "frontend!30": {
+    "unblocks": [
+     "frontend!31",
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [],
+    "state": "ready",
+    "ball": [
+     "user01"
+    ],
+    "move": "merge"
+   },
+   "frontend!31": {
+    "unblocks": [
+     "frontend!32",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "frontend!30"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "frontend!32": {
+    "unblocks": [],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43",
+     "backend!46",
+     "frontend!24",
+     "frontend!30",
+     "frontend!31"
+    ],
+    "state": "review",
+    "ball": [
+     "user04"
+    ],
+    "move": "review"
+   },
+   "frontend!33": {
+    "unblocks": [
+     "frontend!37",
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43",
+     "backend!49",
+     "frontend!24",
+     "frontend!30",
+     "frontend!31"
+    ],
+    "state": "draft",
+    "ball": [
+     "user01"
+    ],
+    "move": "finish the draft"
+   },
+   "frontend!34": {
+    "unblocks": [
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43",
+     "backend!49",
+     "backend!50",
+     "backend!55",
+     "backend!59",
+     "frontend!24",
+     "frontend!30",
+     "frontend!31"
+    ],
+    "state": "approved",
+    "ball": [],
+    "move": "wait for the MRs before it"
+   },
+   "frontend!35": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "conflict",
+    "ball": [
+     "user04"
+    ],
+    "move": "resolve the conflicts"
+   },
+   "frontend!36": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "draft",
+    "ball": [
+     "user01"
+    ],
+    "move": "finish the draft"
+   },
+   "frontend!37": {
+    "unblocks": [
+     "frontend!39"
+    ],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43",
+     "backend!49",
+     "backend!55",
+     "frontend!24",
+     "frontend!30",
+     "frontend!31",
+     "frontend!33"
+    ],
+    "state": "review",
+    "ball": [
+     "user02"
+    ],
+    "move": "review"
+   },
+   "frontend!38": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "draft",
+    "ball": [
+     "user01"
+    ],
+    "move": "finish the draft"
+   },
+   "frontend!39": {
+    "unblocks": [],
+    "waits_for": [
+     "backend!30",
+     "backend!34",
+     "backend!36",
+     "backend!37",
+     "backend!40",
+     "backend!41",
+     "backend!42",
+     "backend!43",
+     "backend!49",
+     "backend!50",
+     "backend!55",
+     "backend!59",
+     "frontend!24",
+     "frontend!30",
+     "frontend!31",
+     "frontend!33",
+     "frontend!34",
+     "frontend!37"
+    ],
+    "state": "draft",
+    "ball": [
+     "user01"
+    ],
+    "move": "finish the draft"
+   },
+   "infrastructure!1": {
+    "unblocks": [],
+    "waits_for": [],
+    "state": "review",
+    "ball": [],
+    "move": "review and merge"
+   }
+  },
+  "edges": [
+   {
+    "from": "frontend!24",
+    "to": "frontend:no-ticket/lane3-base-extra",
+    "type": "holds"
+   },
+   {
+    "from": "frontend!31",
+    "to": "frontend:no-ticket/lane3-base-extra",
+    "type": "holds"
+   },
+   {
+    "from": "frontend:no-ticket/lane3-base-extra",
+    "to": "frontend!39",
+    "type": "base"
+   },
+   {
+    "from": "backend!30",
+    "to": "backend:no-ticket/lane3-base-extra",
+    "type": "holds"
+   },
+   {
+    "from": "backend!40",
+    "to": "backend:no-ticket/lane3-base-extra",
+    "type": "holds"
+   },
+   {
+    "from": "backend!42",
+    "to": "backend:no-ticket/lane3-base-extra",
+    "type": "holds"
+   },
+   {
+    "from": "backend!43",
+    "to": "backend:no-ticket/lane3-base-extra",
+    "type": "holds"
+   },
+   {
+    "from": "backend:no-ticket/lane3-base-extra",
+    "to": "backend!59",
+    "type": "base"
+   },
+   {
+    "from": "backend!56",
+    "to": "backend!58",
+    "type": "stack"
+   },
+   {
+    "from": "backend!45",
+    "to": "backend!57",
+    "type": "stack"
+   },
+   {
+    "from": "backend!51",
+    "to": "backend!56",
+    "type": "stack"
+   },
+   {
+    "from": "frontend!33",
+    "to": "frontend!37",
+    "type": "stack"
+   },
+   {
+    "from": "backend!49",
+    "to": "backend!55",
+    "type": "stack"
+   },
+   {
+    "from": "backend!46",
+    "to": "backend!54",
+    "type": "stack"
+   },
+   {
+    "from": "backend!42",
+    "to": "backend!52",
+    "type": "stack"
+   },
+   {
+    "from": "backend!37",
+    "to": "backend!51",
+    "type": "stack"
+   },
+   {
+    "from": "frontend!24",
+    "to": "frontend:no-ticket/lane3-base",
+    "type": "holds"
+   },
+   {
+    "from": "frontend!31",
+    "to": "frontend:no-ticket/lane3-base",
+    "type": "holds"
+   },
+   {
+    "from": "frontend:no-ticket/lane3-base",
+    "to": "frontend!34",
+    "type": "base"
+   },
+   {
+    "from": "backend!30",
+    "to": "backend:no-ticket/lane3-base",
+    "type": "holds"
+   },
+   {
+    "from": "backend!40",
+    "to": "backend:no-ticket/lane3-base",
+    "type": "holds"
+   },
+   {
+    "from": "backend!42",
+    "to": "backend:no-ticket/lane3-base",
+    "type": "holds"
+   },
+   {
+    "from": "backend!43",
+    "to": "backend:no-ticket/lane3-base",
+    "type": "holds"
+   },
+   {
+    "from": "backend:no-ticket/lane3-base",
+    "to": "backend!50",
+    "type": "base"
+   },
+   {
+    "from": "frontend:no-ticket/lane3-base",
+    "to": "frontend!33",
+    "type": "base"
+   },
+   {
+    "from": "backend:no-ticket/lane3-base",
+    "to": "backend!49",
+    "type": "base"
+   },
+   {
+    "from": "frontend:no-ticket/lane3-base",
+    "to": "frontend!32",
+    "type": "base"
+   },
+   {
+    "from": "backend:no-ticket/lane3-base",
+    "to": "backend!46",
+    "type": "base"
+   },
+   {
+    "from": "backend:no-ticket/lane3-base",
+    "to": "backend!44",
+    "type": "base"
+   },
+   {
+    "from": "frontend!30",
+    "to": "frontend!31",
+    "type": "stack"
+   },
+   {
+    "from": "backend!41",
+    "to": "backend!43",
+    "type": "stack"
+   },
+   {
+    "from": "backend!37",
+    "to": "backend!40",
+    "type": "stack"
+   },
+   {
+    "from": "backend!36",
+    "to": "backend!37",
+    "type": "stack"
+   },
+   {
+    "from": "frontend!34",
+    "to": "frontend!39",
+    "type": "needs"
+   },
+   {
+    "from": "frontend!37",
+    "to": "frontend!39",
+    "type": "needs"
+   },
+   {
+    "from": "backend!50",
+    "to": "backend!59",
+    "type": "needs"
+   },
+   {
+    "from": "backend!55",
+    "to": "backend!59",
+    "type": "needs"
+   },
+   {
+    "from": "backend!55",
+    "to": "frontend!37",
+    "type": "needs"
+   },
+   {
+    "from": "backend!59",
+    "to": "frontend!34",
+    "type": "needs"
+   },
+   {
+    "from": "backend!49",
+    "to": "frontend!33",
+    "type": "needs"
+   },
+   {
+    "from": "backend!46",
+    "to": "frontend!32",
+    "type": "needs"
+   },
+   {
+    "from": "backend!39",
+    "to": "frontend!28",
+    "type": "needs"
+   },
+   {
+    "from": "backend!34",
+    "to": "backend!37",
+    "type": "needs"
+   }
+  ],
+  "merge_first": [
+   [
+    "backend!34",
+    17
+   ],
+   [
+    "backend!36",
+    17
+   ],
+   [
+    "backend!41",
+    13
+   ],
+   [
+    "backend!42",
+    13
+   ],
+   [
+    "backend!30",
+    12
+   ],
+   [
+    "frontend!30",
+    6
+   ],
+   [
+    "frontend!24",
+    5
+   ],
+   [
+    "backend!39",
+    1
+   ],
+   [
+    "backend!45",
+    1
+   ]
+  ],
+  "node_order": [
+   "backend:no-ticket/lane3-base-extra",
+   "backend:no-ticket/lane3-base",
+   "backend!3",
+   "backend!8",
+   "backend!23",
+   "backend!30",
+   "backend!34",
+   "backend!35",
+   "backend!36",
+   "backend!37",
+   "backend!39",
+   "backend!40",
+   "backend!41",
+   "backend!42",
+   "backend!43",
+   "backend!44",
+   "backend!45",
+   "backend!46",
+   "backend!48",
+   "backend!49",
+   "backend!50",
+   "backend!51",
+   "backend!52",
+   "backend!53",
+   "backend!54",
+   "backend!55",
+   "backend!56",
+   "backend!57",
+   "backend!58",
+   "backend!59",
+   "deployment!2",
+   "deployment!3",
+   "deployment!13",
+   "frontend:no-ticket/lane3-base-extra",
+   "frontend:no-ticket/lane3-base",
+   "frontend!3",
+   "frontend!4",
+   "frontend!24",
+   "frontend!28",
+   "frontend!29",
+   "frontend!30",
+   "frontend!31",
+   "frontend!32",
+   "frontend!33",
+   "frontend!34",
+   "frontend!35",
+   "frontend!36",
+   "frontend!37",
+   "frontend!38",
+   "frontend!39",
+   "infrastructure!1"
+  ]
+ }
+}

@@ -7,7 +7,7 @@ defmodule ShipshitWeb.UpdateNoticeTest do
 
   setup do
     :sys.replace_state(Updates, fn _ -> %{offer: nil, dismissed: false} end)
-    {:ok, _} = Watching.watch("git.example.test", "team/invest")
+    {:ok, _} = Watching.watch("git.example.test", "team/shop")
     :ok
   end
 

@@ -1,5 +1,5 @@
 defmodule Shipshit.DerivationRulesTest do
-  # The rules one by one, on small groups, where the invest group's test pins them all at once.
+  # The rules one by one, on small groups, where the shop group's test pins them all at once.
   use ExUnit.Case, async: true
 
   alias Shipshit.Derivation
@@ -14,12 +14,12 @@ defmodule Shipshit.DerivationRulesTest do
   defp mr(repo, iid, attrs \\ []) do
     base = %MergeRequest{
       project_id: if(repo == "backend", do: 1, else: 2),
-      repo: "invest-" <> repo,
+      repo: "shop-" <> repo,
       default_branch: "develop",
-      project_url: "https://git.example.test/team/invest/invest-#{repo}",
+      project_url: "https://git.example.test/team/shop/shop-#{repo}",
       iid: iid,
       title: "Change #{repo} #{iid}",
-      url: "https://git.example.test/team/invest/invest-#{repo}/-/merge_requests/#{iid}",
+      url: "https://git.example.test/team/shop/shop-#{repo}/-/merge_requests/#{iid}",
       author: @ann,
       source_branch: "feature/#{repo}-#{iid}",
       target_branch: "develop",
@@ -30,7 +30,7 @@ defmodule Shipshit.DerivationRulesTest do
     struct!(base, attrs)
   end
 
-  defp derive(mrs, held \\ %{}), do: Derivation.derive(mrs, "team/invest", held)
+  defp derive(mrs, held \\ %{}), do: Derivation.derive(mrs, "team/shop", held)
   defp pairs(snapshot), do: for(e <- snapshot.edges, do: {e.from, e.to, e.type})
 
   describe "stacks and bases" do
@@ -164,7 +164,7 @@ defmodule Shipshit.DerivationRulesTest do
     end
 
     test "reads the number's repository from the group's own project names" do
-      patterns = Descriptions.patterns("invest", ["backend", "frontend"])
+      patterns = Descriptions.patterns("shop", ["backend", "frontend"])
 
       assert Descriptions.all_references("see shop-frontend !4, backend MR !9 and !2", patterns) ==
                [{"shop-frontend", "", 4}, {"", "backend", 9}, {"", "", 2}]

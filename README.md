@@ -2,7 +2,7 @@
 
 <img src="packaging/icons/hicolor/128x128/apps/shipshit.png" alt="Shipshit logo" width="96" align="right">
 
-A desktop app that shows the open merge requests of a GitLab group as a dependency map: which one has to merge before which, who wrote and reviews each, and whose move it is. It turns the `mr_graph.py` prototype into an app with the architecture of akshually: a Phoenix LiveView backend whose logic is an Ash domain on SQLite, shown in a Tauri window ([ADR 0001](docs/adr/0001-phoenix-and-ash-in-a-tauri-shell.md)), and a fast CLI for agents on the same backend ([ADR 0002](docs/adr/0002-a-cli-on-the-one-running-backend.md)).
+A desktop app that shows the open merge requests of a GitLab group as a dependency map: which one has to merge before which, who wrote and reviews each, and whose move it is. It turns the `mr_graph.py` prototype into an app: a Phoenix LiveView backend whose logic is an Ash domain on SQLite, shown in a Tauri window ([ADR 0001](docs/adr/0001-phoenix-and-ash-in-a-tauri-shell.md)), and a fast CLI for agents on the same backend ([ADR 0002](docs/adr/0002-a-cli-on-the-one-running-backend.md)).
 
 - **Merge these first**: merge requests that wait for nothing and hold others back.
 - **The map**: columns are merge order, bands are repositories; hover to trace a chain, click for details (links to GitLab and ClickUp tickets), filter by person and role, toggle same-ticket links.
@@ -16,10 +16,10 @@ On first run the app asks for the group to watch (host and path, e.g. `gitlab.ex
 ## Install
 
 ```sh
-curl -fsSL <repository>/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/spaenleh/shipshit/releases/latest/download/install.sh | bash
 ```
 
-where `<repository>` is the `repository` in the root [`Cargo.toml`](Cargo.toml) (a placeholder, `OWNER/shipshit`, until the repository exists). It installs without sudo, checking the asset against the release's `SHA256SUMS`: `~/.local/bin/shipshit` and a launcher entry on Linux, `~/Applications/Shipshit.app` with a `~/.local/bin/shipshit` link on macOS. Linux needs WebKitGTK 4.1 (`webkit2gtk-4.1`) for the Window. `SHIPSHIT_VERSION=v0.1.0-rc.1` installs a given tag.
+The repository is named once, as `repository` in the root [`Cargo.toml`](Cargo.toml). The script installs without sudo, checking the asset against the release's `SHA256SUMS`: `~/.local/bin/shipshit` and a launcher entry on Linux, `~/Applications/Shipshit.app` with a `~/.local/bin/shipshit` link on macOS. Linux needs WebKitGTK 4.1 (`webkit2gtk-4.1`) for the Window. `SHIPSHIT_VERSION=v0.1.0-rc.1` installs a given tag.
 
 **Updating.** The app looks for a newer release at launch and then daily, and offers Update then Restart in the Window; `shipshit update` does the same from a terminal. Both check `SHA256SUMS`. `check_for_updates = false` in `config.toml` in the state directory turns the check off. **None of this has been tried against a real release channel**: no release exists yet. It is tested against a mock release server and temporary directories only.
 

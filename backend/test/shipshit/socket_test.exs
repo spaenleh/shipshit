@@ -16,7 +16,7 @@ defmodule Shipshit.SocketTest do
   end
 
   defp refreshed do
-    group = Fixtures.invest_group()
+    group = Fixtures.shop_group()
     Fake.put_group(group.group, group.merge_requests, group.held)
     {:ok, _} = Watching.watch("git.example.test", group.group)
     {:ok, _} = Watching.refresh_group()
@@ -63,7 +63,7 @@ defmodule Shipshit.SocketTest do
     test "map is the whole snapshot", %{dir: dir} do
       %{"ok" => map} = SocketClient.call(dir, %{"op" => "map"})
 
-      assert map["group"]["path"] == "team/invest"
+      assert map["group"]["path"] == "team/shop"
       assert map["group"]["refreshed_at"]
       assert length(map["merge_requests"]) == 47
       assert length(map["base_branches"]) == 4
@@ -129,7 +129,7 @@ defmodule Shipshit.SocketTest do
     test "refresh fetches again and reports when", %{dir: dir, group: group} do
       Fake.put_group(group.group, Enum.take(group.merge_requests, 2))
 
-      assert %{"ok" => %{"path" => "team/invest", "refreshed_at" => at}} =
+      assert %{"ok" => %{"path" => "team/shop", "refreshed_at" => at}} =
                SocketClient.call(dir, %{"op" => "refresh"})
 
       assert at

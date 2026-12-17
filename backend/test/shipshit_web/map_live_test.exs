@@ -8,7 +8,7 @@ defmodule ShipshitWeb.MapLiveTest do
   alias Shipshit.Watching
 
   defp watch_and_refresh do
-    group = Fixtures.invest_group()
+    group = Fixtures.shop_group()
     Fake.put_group(group.group, group.merge_requests, group.held)
     {:ok, _} = Watching.watch("git.example.test", group.group)
     {:ok, _} = Watching.refresh_group()
@@ -31,7 +31,7 @@ defmodule ShipshitWeb.MapLiveTest do
   end
 
   test "choosing a group fetches it and shows its map", %{conn: conn} do
-    group = Fixtures.invest_group()
+    group = Fixtures.shop_group()
     Fake.put_group(group.group, group.merge_requests, group.held)
     {:ok, view, _html} = live(conn, ~p"/")
 
@@ -41,7 +41,7 @@ defmodule ShipshitWeb.MapLiveTest do
 
     html = render_async(view)
 
-    assert html =~ "Open merge requests in team/invest"
+    assert html =~ "Open merge requests in team/shop"
     assert html =~ "47 open, 8 of them from Renovate."
     assert has_element?(view, "#canvas .card", "Change backend !34")
   end
@@ -73,7 +73,7 @@ defmodule ShipshitWeb.MapLiveTest do
 
     assert ids ==
              for(
-               [id, _] <- Fixtures.json!("invest_group")["expected"]["merge_first"],
+               [id, _] <- Fixtures.json!("shop_group")["expected"]["merge_first"],
                do: "first-" <> id
              )
   end
@@ -193,7 +193,7 @@ defmodule ShipshitWeb.MapLiveTest do
   describe "when GitLab can't be read" do
     setup do
       Fake.fail({:no_credentials, "git.example.test"})
-      {:ok, _} = Watching.watch("git.example.test", "team/invest")
+      {:ok, _} = Watching.watch("git.example.test", "team/shop")
       :ok
     end
 
@@ -207,7 +207,7 @@ defmodule ShipshitWeb.MapLiveTest do
     end
 
     test "a group chosen but not fetched yet is fetched as the page opens", %{conn: conn} do
-      group = Fixtures.invest_group()
+      group = Fixtures.shop_group()
       Fake.fail(nil)
       Fake.put_group(group.group, group.merge_requests, group.held)
       {:ok, _} = Watching.watch("git.example.test", group.group)

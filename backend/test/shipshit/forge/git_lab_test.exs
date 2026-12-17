@@ -9,7 +9,7 @@ defmodule Shipshit.Forge.GitLabTest do
   alias Shipshit.Forge.MergeRequest
   alias Shipshit.MockForgeServer, as: Mock
 
-  @group "/groups/team%2Finvest/merge_requests"
+  @group "/groups/team%2Fshop/merge_requests"
 
   setup do
     server = Mock.start!()
@@ -54,16 +54,16 @@ defmodule Shipshit.Forge.GitLabTest do
     test "maps each one with its project, details and approvals", %{server: server, host: host} do
       serve_group(server)
 
-      assert {:ok, [mr34, mr37, fe5]} = GitLab.merge_requests(host, "team/invest")
+      assert {:ok, [mr34, mr37, fe5]} = GitLab.merge_requests(host, "team/shop")
 
       assert %MergeRequest{
                project_id: 7,
                repo: "shop-backend",
                default_branch: "develop",
-               project_url: "https://gitlab.example.test/team/invest/shop-backend",
+               project_url: "https://gitlab.example.test/team/shop/shop-backend",
                iid: 34,
-               title: "Bond issue administration [CU-9zq4dnfzmti]",
-               source_branch: "feature/CU-9zq4dnfzmti-bond-issue-administration",
+               title: "Order administration [CU-7fkq2n90002]",
+               source_branch: "feature/CU-7fkq2n90002-order-administration",
                target_branch: "develop",
                draft: false,
                author: %{username: "ann", name: "Ann Author"},
@@ -90,7 +90,7 @@ defmodule Shipshit.Forge.GitLabTest do
     } do
       serve_group(server)
 
-      {:ok, _} = GitLab.merge_requests(host, "team/invest")
+      {:ok, _} = GitLab.merge_requests(host, "team/shop")
 
       first = Enum.find(Mock.requests(server), &(&1.path == @group))
       assert first.headers["private-token"] == "pasted"
@@ -107,7 +107,7 @@ defmodule Shipshit.Forge.GitLabTest do
       end)
 
       # The details are not the point here: every one fails, after both pages were asked for.
-      {:error, _} = GitLab.merge_requests(host, "team/invest")
+      {:error, _} = GitLab.merge_requests(host, "team/shop")
 
       pages = for %{path: @group, query: query} <- Mock.requests(server), do: query
       assert Enum.any?(pages, &(&1 =~ "page=2"))
@@ -117,33 +117,33 @@ defmodule Shipshit.Forge.GitLabTest do
       Mock.route(server, "GET", @group, {401, [], %{"message" => "401 Unauthorized"}})
 
       assert {:error, {:unauthorized, "gitlab.example.test"}} =
-               GitLab.merge_requests(host, "team/invest")
+               GitLab.merge_requests(host, "team/shop")
     end
 
     test "says a group is missing on a 404", %{host: host} do
-      assert {:error, {:not_found, what}} = GitLab.merge_requests(host, "team/invest")
-      assert what =~ "groups/team%2Finvest/merge_requests"
+      assert {:error, {:not_found, what}} = GitLab.merge_requests(host, "team/shop")
+      assert what =~ "groups/team%2Fshop/merge_requests"
     end
 
     test "carries GitLab's own message for another status", %{server: server, host: host} do
       Mock.route(server, "GET", @group, {500, [], %{"message" => "boom"}})
 
       assert {:error, {:api, "gitlab.example.test", 500, "boom"}} =
-               GitLab.merge_requests(host, "team/invest")
+               GitLab.merge_requests(host, "team/shop")
     end
 
     test "reports a host that can't be reached" do
       host = %Host{host: "gitlab.example.test", api_base: "http://127.0.0.1:1", token: "pasted"}
 
       assert {:error, {:http, "gitlab.example.test", _message}} =
-               GitLab.merge_requests(host, "team/invest")
+               GitLab.merge_requests(host, "team/shop")
     end
 
     test "has no credentials to offer without a token", %{server: server} do
       host = %Host{host: "gitlab.example.test", api_base: server.url}
 
       assert {:error, {:no_credentials, "gitlab.example.test"}} =
-               GitLab.merge_requests(host, "team/invest")
+               GitLab.merge_requests(host, "team/shop")
     end
   end
 
@@ -169,7 +169,7 @@ defmodule Shipshit.Forge.GitLabTest do
       Application.put_env(:shipshit, :credential_sources, %{sources | glab: glab})
       on_exit(fn -> Application.put_env(:shipshit, :credential_sources, sources) end)
 
-      assert {:ok, [_, _, _]} = GitLab.merge_requests(host, "team/invest")
+      assert {:ok, [_, _, _]} = GitLab.merge_requests(host, "team/shop")
 
       keys =
         for %{path: @group, headers: headers} <- Mock.requests(server),
@@ -182,7 +182,7 @@ defmodule Shipshit.Forge.GitLabTest do
       accept_only(server, "none-of-them")
 
       assert {:error, {:unauthorized, "gitlab.example.test"}} =
-               GitLab.merge_requests(host, "team/invest")
+               GitLab.merge_requests(host, "team/shop")
     end
   end
 

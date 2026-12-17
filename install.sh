@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs shipshit from its GitHub release, without sudo:
 #
-#   curl -fsSL <repository>/releases/latest/download/install.sh | bash
+#   curl -fsSL https://github.com/spaenleh/shipshit/releases/latest/download/install.sh | bash
 #
 # Installs the latest stable release, or the tag in `SHIPSHIT_VERSION` (pre-releases included), after
 # checking the asset against the release's `SHA256SUMS`. Re-running it replaces the install in place.

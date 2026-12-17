@@ -1,0 +1,472 @@
+{
+ "width": 2382,
+ "height": 2010,
+ "positions": {
+  "backend:no-ticket/lane3-base-extra": [
+   818,
+   490
+  ],
+  "backend:no-ticket/lane3-base": [
+   818,
+   755
+  ],
+  "backend!30": [
+   20,
+   66
+  ],
+  "backend!34": [
+   20,
+   384
+  ],
+  "backend!36": [
+   20,
+   821.25
+  ],
+  "backend!37": [
+   286,
+   821.25
+  ],
+  "backend!39": [
+   20,
+   1126
+  ],
+  "backend!40": [
+   552,
+   622.5
+  ],
+  "backend!41": [
+   20,
+   172
+  ],
+  "backend!42": [
+   20,
+   278
+  ],
+  "backend!43": [
+   286,
+   172
+  ],
+  "backend!44": [
+   1084,
+   596
+  ],
+  "backend!45": [
+   20,
+   1232
+  ],
+  "backend!46": [
+   1084,
+   702
+  ],
+  "backend!49": [
+   1084,
+   808
+  ],
+  "backend!50": [
+   1084,
+   914
+  ],
+  "backend!51": [
+   552,
+   1020
+  ],
+  "backend!52": [
+   286,
+   278
+  ],
+  "backend!54": [
+   1350,
+   702
+  ],
+  "backend!55": [
+   1350,
+   808
+  ],
+  "backend!56": [
+   818,
+   1020
+  ],
+  "backend!57": [
+   286,
+   1232
+  ],
+  "backend!58": [
+   1084,
+   1020
+  ],
+  "backend!59": [
+   1616,
+   808
+  ],
+  "frontend:no-ticket/lane3-base-extra": [
+   552,
+   1372
+  ],
+  "frontend:no-ticket/lane3-base": [
+   552,
+   1584
+  ],
+  "frontend!24": [
+   20,
+   1902
+  ],
+  "frontend!28": [
+   286,
+   1796
+  ],
+  "frontend!30": [
+   20,
+   1478
+  ],
+  "frontend!31": [
+   286,
+   1478
+  ],
+  "frontend!32": [
+   1350,
+   1478
+  ],
+  "frontend!33": [
+   1350,
+   1584
+  ],
+  "frontend!34": [
+   1882,
+   1690
+  ],
+  "frontend!37": [
+   1616,
+   1584
+  ],
+  "frontend!39": [
+   2148,
+   1690
+  ]
+ },
+ "layer": {
+  "backend:no-ticket/lane3-base-extra": 3,
+  "backend!30": 0,
+  "backend!40": 2,
+  "backend!37": 1,
+  "backend!36": 0,
+  "backend!34": 0,
+  "backend!42": 0,
+  "backend!43": 1,
+  "backend!41": 0,
+  "backend:no-ticket/lane3-base": 3,
+  "backend!39": 0,
+  "backend!44": 4,
+  "backend!45": 0,
+  "backend!46": 4,
+  "backend!49": 4,
+  "backend!50": 4,
+  "backend!51": 2,
+  "backend!52": 1,
+  "backend!54": 5,
+  "backend!55": 5,
+  "backend!56": 3,
+  "backend!57": 1,
+  "backend!58": 4,
+  "backend!59": 6,
+  "frontend:no-ticket/lane3-base-extra": 2,
+  "frontend!24": 0,
+  "frontend!31": 1,
+  "frontend!30": 0,
+  "frontend:no-ticket/lane3-base": 2,
+  "frontend!28": 1,
+  "frontend!32": 5,
+  "frontend!33": 5,
+  "frontend!34": 7,
+  "frontend!37": 6,
+  "frontend!39": 8
+ },
+ "bands": [
+  {
+   "band": "backend",
+   "top": 34,
+   "h": 1306
+  },
+  {
+   "band": "frontend",
+   "top": 1340,
+   "h": 670
+  }
+ ],
+ "tickets": [
+  {
+   "a": "backend!30",
+   "b": "frontend!24",
+   "d": "M234 112C268 112 268 1948 234 1948"
+  },
+  {
+   "a": "backend!41",
+   "b": "frontend!30",
+   "d": "M234 218C268 218 268 1524 234 1524"
+  },
+  {
+   "a": "backend!43",
+   "b": "frontend!31",
+   "d": "M500 218C534 218 534 1524 500 1524"
+  }
+ ],
+ "curves": [
+  {
+   "from": "frontend!24",
+   "to": "frontend:no-ticket/lane3-base-extra",
+   "type": "holds",
+   "d": "M234 1948C392.5 1948 392.5 1418 551 1418"
+  },
+  {
+   "from": "frontend!31",
+   "to": "frontend:no-ticket/lane3-base-extra",
+   "type": "holds",
+   "d": "M500 1524C526 1524 525 1418 551 1418"
+  },
+  {
+   "from": "frontend:no-ticket/lane3-base-extra",
+   "to": "frontend!39",
+   "type": "base",
+   "d": "M766 1418C1456.5 1418 1456.5 1736 2147 1736"
+  },
+  {
+   "from": "backend!30",
+   "to": "backend:no-ticket/lane3-base-extra",
+   "type": "holds",
+   "d": "M234 112C525.5 112 525.5 536 817 536"
+  },
+  {
+   "from": "backend!40",
+   "to": "backend:no-ticket/lane3-base-extra",
+   "type": "holds",
+   "d": "M766 668.5C792 668.5 791 536 817 536"
+  },
+  {
+   "from": "backend!42",
+   "to": "backend:no-ticket/lane3-base-extra",
+   "type": "holds",
+   "d": "M234 324C525.5 324 525.5 536 817 536"
+  },
+  {
+   "from": "backend!43",
+   "to": "backend:no-ticket/lane3-base-extra",
+   "type": "holds",
+   "d": "M500 218C658.5 218 658.5 536 817 536"
+  },
+  {
+   "from": "backend:no-ticket/lane3-base-extra",
+   "to": "backend!59",
+   "type": "base",
+   "d": "M1032 536C1323.5 536 1323.5 854 1615 854"
+  },
+  {
+   "from": "backend!56",
+   "to": "backend!58",
+   "type": "stack",
+   "d": "M1032 1066C1058 1066 1057 1066 1083 1066"
+  },
+  {
+   "from": "backend!45",
+   "to": "backend!57",
+   "type": "stack",
+   "d": "M234 1278C260 1278 259 1278 285 1278"
+  },
+  {
+   "from": "backend!51",
+   "to": "backend!56",
+   "type": "stack",
+   "d": "M766 1066C792 1066 791 1066 817 1066"
+  },
+  {
+   "from": "frontend!33",
+   "to": "frontend!37",
+   "type": "stack",
+   "d": "M1564 1630C1590 1630 1589 1630 1615 1630"
+  },
+  {
+   "from": "backend!49",
+   "to": "backend!55",
+   "type": "stack",
+   "d": "M1298 854C1324 854 1323 854 1349 854"
+  },
+  {
+   "from": "backend!46",
+   "to": "backend!54",
+   "type": "stack",
+   "d": "M1298 748C1324 748 1323 748 1349 748"
+  },
+  {
+   "from": "backend!42",
+   "to": "backend!52",
+   "type": "stack",
+   "d": "M234 324C260 324 259 324 285 324"
+  },
+  {
+   "from": "backend!37",
+   "to": "backend!51",
+   "type": "stack",
+   "d": "M500 867.25C526 867.25 525 1066 551 1066"
+  },
+  {
+   "from": "frontend!24",
+   "to": "frontend:no-ticket/lane3-base",
+   "type": "holds",
+   "d": "M234 1948C392.5 1948 392.5 1630 551 1630"
+  },
+  {
+   "from": "frontend!31",
+   "to": "frontend:no-ticket/lane3-base",
+   "type": "holds",
+   "d": "M500 1524C526 1524 525 1630 551 1630"
+  },
+  {
+   "from": "frontend:no-ticket/lane3-base",
+   "to": "frontend!34",
+   "type": "base",
+   "d": "M766 1630C1323.5 1630 1323.5 1736 1881 1736"
+  },
+  {
+   "from": "backend!30",
+   "to": "backend:no-ticket/lane3-base",
+   "type": "holds",
+   "d": "M234 112C525.5 112 525.5 801 817 801"
+  },
+  {
+   "from": "backend!40",
+   "to": "backend:no-ticket/lane3-base",
+   "type": "holds",
+   "d": "M766 668.5C792 668.5 791 801 817 801"
+  },
+  {
+   "from": "backend!42",
+   "to": "backend:no-ticket/lane3-base",
+   "type": "holds",
+   "d": "M234 324C525.5 324 525.5 801 817 801"
+  },
+  {
+   "from": "backend!43",
+   "to": "backend:no-ticket/lane3-base",
+   "type": "holds",
+   "d": "M500 218C658.5 218 658.5 801 817 801"
+  },
+  {
+   "from": "backend:no-ticket/lane3-base",
+   "to": "backend!50",
+   "type": "base",
+   "d": "M1032 801C1058 801 1057 960 1083 960"
+  },
+  {
+   "from": "frontend:no-ticket/lane3-base",
+   "to": "frontend!33",
+   "type": "base",
+   "d": "M766 1630C1057.5 1630 1057.5 1630 1349 1630"
+  },
+  {
+   "from": "backend:no-ticket/lane3-base",
+   "to": "backend!49",
+   "type": "base",
+   "d": "M1032 801C1058 801 1057 854 1083 854"
+  },
+  {
+   "from": "frontend:no-ticket/lane3-base",
+   "to": "frontend!32",
+   "type": "base",
+   "d": "M766 1630C1057.5 1630 1057.5 1524 1349 1524"
+  },
+  {
+   "from": "backend:no-ticket/lane3-base",
+   "to": "backend!46",
+   "type": "base",
+   "d": "M1032 801C1058 801 1057 748 1083 748"
+  },
+  {
+   "from": "backend:no-ticket/lane3-base",
+   "to": "backend!44",
+   "type": "base",
+   "d": "M1032 801C1058 801 1057 642 1083 642"
+  },
+  {
+   "from": "frontend!30",
+   "to": "frontend!31",
+   "type": "stack",
+   "d": "M234 1524C260 1524 259 1524 285 1524"
+  },
+  {
+   "from": "backend!41",
+   "to": "backend!43",
+   "type": "stack",
+   "d": "M234 218C260 218 259 218 285 218"
+  },
+  {
+   "from": "backend!37",
+   "to": "backend!40",
+   "type": "stack",
+   "d": "M500 867.25C526 867.25 525 668.5 551 668.5"
+  },
+  {
+   "from": "backend!36",
+   "to": "backend!37",
+   "type": "stack",
+   "d": "M234 867.25C260 867.25 259 867.25 285 867.25"
+  },
+  {
+   "from": "frontend!34",
+   "to": "frontend!39",
+   "type": "needs",
+   "d": "M2096 1736C2122 1736 2121 1736 2147 1736"
+  },
+  {
+   "from": "frontend!37",
+   "to": "frontend!39",
+   "type": "needs",
+   "d": "M1830 1630C1988.5 1630 1988.5 1736 2147 1736"
+  },
+  {
+   "from": "backend!50",
+   "to": "backend!59",
+   "type": "needs",
+   "d": "M1298 960C1456.5 960 1456.5 854 1615 854"
+  },
+  {
+   "from": "backend!55",
+   "to": "backend!59",
+   "type": "needs",
+   "d": "M1564 854C1590 854 1589 854 1615 854"
+  },
+  {
+   "from": "backend!55",
+   "to": "frontend!37",
+   "type": "needs",
+   "d": "M1564 854C1590 854 1589 1630 1615 1630"
+  },
+  {
+   "from": "backend!59",
+   "to": "frontend!34",
+   "type": "needs",
+   "d": "M1830 854C1856 854 1855 1736 1881 1736"
+  },
+  {
+   "from": "backend!49",
+   "to": "frontend!33",
+   "type": "needs",
+   "d": "M1298 854C1324 854 1323 1630 1349 1630"
+  },
+  {
+   "from": "backend!46",
+   "to": "frontend!32",
+   "type": "needs",
+   "d": "M1298 748C1324 748 1323 1524 1349 1524"
+  },
+  {
+   "from": "backend!39",
+   "to": "frontend!28",
+   "type": "needs",
+   "d": "M234 1172C260 1172 259 1842 285 1842"
+  },
+  {
+   "from": "backend!34",
+   "to": "backend!37",
+   "type": "needs",
+   "d": "M234 430C260 430 259 867.25 285 867.25"
+  }
+ ]
+}
