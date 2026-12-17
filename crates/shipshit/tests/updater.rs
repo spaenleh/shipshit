@@ -130,17 +130,11 @@ fn linux_asset(binary: &str) -> (String, Vec<u8>) {
 /// A macOS release asset, as `packaging/package.sh macos` makes it: `Shipshit.app` in a `.zip`,
 /// its binary and `Info.plist` holding `binary`.
 fn macos_asset(binary: &str) -> (String, Vec<u8>) {
-    macos_asset_holding("Shipshit.app", binary)
-}
-
-/// A macOS release asset holding the bundle `bundle`, as releases from before the rename did with
-/// `shipshit.app`.
-fn macos_asset_holding(bundle: &str, binary: &str) -> (String, Vec<u8>) {
-    let archive = zip(bundle, &[("Contents/MacOS/shipshit", binary), ("Contents/Info.plist", binary)]);
+    let archive = zip("Shipshit.app", &[("Contents/MacOS/shipshit", binary), ("Contents/Info.plist", binary)]);
     (format!("shipshit-{TAG}-{MACOS}.zip"), archive)
 }
 
-/// Writes an `shipshit.app` bundle at `app` whose binary holds `binary`; returns the binary.
+/// Writes a bundle at `app` whose binary holds `binary`; returns the binary.
 fn write_bundle(app: &Path, binary: &str) -> PathBuf {
     let exe = app.join("Contents/MacOS/shipshit");
     fs::create_dir_all(exe.parent().unwrap()).unwrap();
@@ -191,47 +185,6 @@ fn installing_a_release_replaces_a_macos_bundle_as_a_whole() {
     assert_eq!(left, ["Shipshit.app"], "the update left files beside the bundle");
 }
 
-/// An `shipshit.app` install, as a version from before the rename made it, with `~/.local/bin`'s
-/// symlink into it, in `apps` and `bin`.
-fn old_named_install(apps: &TestDirs, bin: &TestDirs) -> (PathBuf, PathBuf) {
-    let exe = write_bundle(&apps.path().join("shipshit.app"), "old binary");
-    let link = bin.path().join("shipshit");
-    std::os::unix::fs::symlink(&exe, &link).unwrap();
-    (exe, link)
-}
-
-#[test]
-fn installing_a_release_renames_an_old_named_bundle_and_keeps_the_path_symlink_working() {
-    let (name, archive) = macos_asset("new binary");
-    let github = FakeReleases::new(vec![FakeRelease::new(TAG).asset(&name, archive)]);
-    let (apps, bin) = (TestDirs::new(), TestDirs::new());
-    let (exe, link) = old_named_install(&apps, &bin);
-    let (release, updater) = release_and_updater(&github, Target::new(MACOS, Archive::Zip), &exe);
-
-    updater.path_link(link.clone()).install(&release).unwrap();
-
-    let left = visible_in(apps.path());
-    assert_eq!(left, ["Shipshit.app"], "the old named bundle is still there, or the new one isn't");
-    assert_eq!(fs::read_to_string(&link).unwrap(), "new binary", "the PATH symlink doesn't resolve to the new binary");
-    assert_eq!(installed_exe(&exe), apps.path().join("Shipshit.app/Contents/MacOS/shipshit"));
-    assert_eq!(fs::read_to_string(installed_exe(&exe)).unwrap(), "new binary");
-}
-
-#[test]
-fn installing_a_release_still_unpacks_a_zip_holding_the_old_named_bundle() {
-    let (name, archive) = macos_asset_holding("shipshit.app", "new binary");
-    let github = FakeReleases::new(vec![FakeRelease::new(TAG).asset(&name, archive)]);
-    let (apps, bin) = (TestDirs::new(), TestDirs::new());
-    let (exe, link) = old_named_install(&apps, &bin);
-    let (release, updater) = release_and_updater(&github, Target::new(MACOS, Archive::Zip), &exe);
-
-    updater.path_link(link.clone()).install(&release).unwrap();
-
-    let left = visible_in(apps.path());
-    assert_eq!(left, ["Shipshit.app"]);
-    assert_eq!(fs::read_to_string(&link).unwrap(), "new binary");
-}
-
 #[test]
 fn an_install_whose_bundle_has_any_name_is_replaced_as_a_bundle() {
     let (name, archive) = macos_asset("new binary");
@@ -243,7 +196,8 @@ fn an_install_whose_bundle_has_any_name_is_replaced_as_a_bundle() {
     updater.install(&release).unwrap();
 
     let left = visible_in(apps.path());
-    assert_eq!(left, ["Shipshit.app"]);
+    assert_eq!(left, ["Review.app"], "the bundle keeps its own name");
+    assert_eq!(fs::read_to_string(installed_exe(&exe)).unwrap(), "new binary");
 }
 
 #[test]
@@ -308,7 +262,7 @@ fn a_bundle_that_cannot_be_moved_is_refused_with_a_pointer_to_the_install_script
     let (name, archive) = macos_asset("new binary");
     let github = FakeReleases::new(vec![FakeRelease::new(TAG).asset(&name, archive)]);
     let apps = TestDirs::new();
-    let app = apps.path().join("shipshit.app");
+    let app = apps.path().join("Review.app");
     let exe = write_bundle(&app, "old binary");
     let (release, updater) = release_and_updater(&github, Target::new(MACOS, Archive::Zip), &exe);
     fs::set_permissions(&app, fs::Permissions::from_mode(0o555)).unwrap();

@@ -54,7 +54,7 @@ impl Target {
     }
 }
 
-/// The name a macOS bundle has after an update, whatever it was called before.
+/// The name of the bundle inside a macOS release asset.
 const BUNDLE: &str = "Shipshit.app";
 /// The binary's path inside a bundle.
 const BUNDLE_BINARY: &str = "Contents/MacOS/shipshit";
@@ -101,12 +101,12 @@ impl Install {
 }
 
 /// Where the running executable `exe` is after an Update has replaced its install: the same
-/// path for a binary, and for a bundle the binary inside `Shipshit.app`, which an Update names
-/// so whatever the bundle was called before. The restart launches this.
+/// path for a binary, and for a bundle the binary inside it, which keeps its name. The restart
+/// launches this.
 pub fn installed_exe(exe: &Path) -> PathBuf {
     match Install::containing(exe) {
         Install::Binary(exe) => exe,
-        Install::Bundle(app) => app.with_file_name(BUNDLE).join(BUNDLE_BINARY),
+        Install::Bundle(app) => app.join(BUNDLE_BINARY),
     }
 }
 
@@ -130,9 +130,6 @@ pub struct Updater {
     /// The running executable's real path, symlinks resolved.
     exe: PathBuf,
     running: Version,
-    /// The `shipshit` symlink on `PATH` that points into a bundle, which an Update that renames
-    /// the bundle repoints. `None` without a home directory.
-    path_link: Option<PathBuf>,
 }
 
 impl Updater {
@@ -140,20 +137,12 @@ impl Updater {
     /// it at startup, as `/proc/self/exe` names a replaced binary "(deleted)"), from
     /// `releases`, for this platform, as the version this binary was built as.
     pub fn new(releases: Releases, exe: PathBuf) -> Self {
-        // The install script's contract (ADR 0003): it links `~/.local/bin/shipshit` into the bundle.
-        let path_link = dirs::home_dir().map(|home| home.join(".local/bin/shipshit"));
-        Updater { releases, target: Target::current(), exe, running: Version::running(), path_link }
+        Updater { releases, target: Target::current(), exe, running: Version::running() }
     }
 
     /// Installs `target`'s assets instead of this platform's.
     pub fn target(mut self, target: Target) -> Self {
         self.target = Some(target);
-        self
-    }
-
-    /// Repoints `link`, not `~/.local/bin/shipshit`, when an Update renames the bundle it links to.
-    pub fn path_link(mut self, link: PathBuf) -> Self {
-        self.path_link = Some(link);
         self
     }
 
@@ -219,7 +208,6 @@ impl Updater {
                 let Some(new) = Some(unpacked.join(BUNDLE)).filter(|new| new.join(BUNDLE_BINARY).is_file()) else {
                     return Err(UpdateError::Unpack { name, message: format!("it holds no {BUNDLE}") });
                 };
-                let renamed = app.with_file_name(BUNDLE);
                 // Not deleted: the backend inside it runs on until the Restart, and serves its CSS and
                 // scripts from there. The next start removes it ([`clear_replaced`]).
                 let replaced = tempfile::Builder::new()
@@ -227,49 +215,24 @@ impl Updater {
                     .suffix(".app")
                     .tempdir_in(dir)
                     .map_err(unwritable(dir))?;
-                swap_bundle(app, &renamed, &new, replaced.path())?;
+                swap_bundle(app, &new, replaced.path())?;
                 let _ = replaced.keep();
-                if &renamed != app {
-                    self.repoint_path_link(app, &renamed);
-                }
                 Ok(())
             }
         }
     }
 }
 
-/// Puts the bundle `new` at `to`, moving the old one at `app` to `old`, an empty directory. Two renames: if the second fails, the old bundle goes back, so `app` is
-/// never half-written.
-fn swap_bundle(app: &Path, to: &Path, new: &Path, old: &Path) -> Result<(), UpdateError> {
+/// Puts the bundle `new` where `app` is, moving the old one to `old`, an empty directory. Two
+/// renames: if the second fails, the old bundle goes back, so `app` is never half-written.
+fn swap_bundle(app: &Path, new: &Path, old: &Path) -> Result<(), UpdateError> {
     fs::rename(app, old).map_err(io_at(app))?;
-    if let Err(error) = fs::rename(new, to) {
+    if let Err(error) = fs::rename(new, app) {
         // Best-effort: if even this fails, the error below is all there is to say.
         let _ = fs::rename(old, app);
         return Err(io_at(app)(error));
     }
     Ok(())
-}
-
-impl Updater {
-    /// After the bundle `from` became `to`, points the `PATH` symlink at the binary in `to`, when
-    /// it pointed into `from`: on a case-sensitive volume the old path no longer exists.
-    /// Best-effort: the Update is done, and re-running the install script fixes the link.
-    fn repoint_path_link(&self, from: &Path, to: &Path) {
-        let Some(link) = &self.path_link else { return };
-        let Ok(target) = fs::read_link(link) else { return };
-        if !target.starts_with(from) {
-            return;
-        }
-        let new_target = to.join(BUNDLE_BINARY);
-        let tmp = link.with_file_name(".shipshit.new");
-        // Clears a leftover from an earlier failed attempt, which would make `symlink` fail; if
-        // there is none, or it can't be removed, `symlink` below reports what matters.
-        let _ = fs::remove_file(&tmp);
-        let result = std::os::unix::fs::symlink(&new_target, &tmp).and_then(|()| fs::rename(&tmp, link));
-        if let Err(error) = result {
-            eprintln!("shipshit: can't repoint {} at {}: {error}", link.display(), new_target.display());
-        }
-    }
 }
 
 /// Unpacks `packed` into `into`, with the platform's own tools, as the install script does.
