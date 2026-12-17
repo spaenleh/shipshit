@@ -70,8 +70,8 @@ The shell holds no logic: it starts the backend, opens the Window and stops the 
 
 ## Commits
 
-- **Start the message with a [gitmoji](https://gitmoji.dev)** as the emoji itself: 🐛 a bug fix, ✨ a feature, ✅ tests, ♻️ a refactor, 📝 documentation.
-- **Then one sentence that says what changes and why.**
+- **Write [Conventional Commits](https://www.conventionalcommits.org)**: `type: subject`, with `feat`, `fix`, `test`, `refactor`, `docs`, `build`, `ci` or `chore`, a lowercase subject and no trailing period. No emojis.
+- **The subject is one sentence that says what changes and why.**
 
 ## Enforced by tooling
 
@@ -79,6 +79,6 @@ In `backend/`, `mix precommit` runs, in order: `deps.unlock --check-unused`, `fo
 
 In the workspace: `cargo fmt --all --check` (`rustfmt.toml`, `max_width = 120`), `cargo clippy --workspace --all-targets --locked -- -D warnings` (no `unsafe`, no `dbg!`, `todo!` or `unimplemented!`, no unreachable `pub`; `clippy::unwrap_used` at the crate roots) and `cargo test --workspace --locked`.
 
-CI (`.github/workflows/ci.yml`) runs them, plus `shellcheck` on the scripts, `packaging/install_test.sh`, the release smoke test and the end-to-end tests. The workflows have never run on a real runner, so a change to one is checked by running its commands locally.
+CI (`.github/workflows/ci.yml`) runs them, plus `shellcheck` on the scripts, `packaging/install_test.sh`, the release smoke test and the end-to-end tests.
 
 For the scripts: `shellcheck install.sh packaging/*.sh backend/test/release_smoke.sh`, and `packaging/install_test.sh`.
